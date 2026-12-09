@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Study Abroad">
+  <rect width="32" height="32" rx="7" fill="#17342f"/>
+  <path fill="#f1f4ee" d="M6.5 22.2h19v3H6.5z"/>
+  <path fill="#f1f4ee" d="M8.2 22.4c.2-6.2 3.4-10.2 7.8-10.2s7.6 4 7.8 10.2H8.2z"/>
+  <circle cx="16" cy="8.3" r="2.15" fill="#d1643a"/>
+</svg>

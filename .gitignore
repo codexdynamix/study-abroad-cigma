@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+dist/
+screenshots/
+*.log
+New folder/
+attachments/
+artifacts/
