@@ -1,4 +1,10 @@
 import raw from "@/data/directory.json";
+import tbilisiRiverImg from "@/assets/images/tbilisi_river_skyline_1796798672240.jpg";
+import georgiaCampusImg from "@/assets/images/georgia_university_campus_1796798672652.jpg";
+import kragujevacCityImg from "@/assets/images/kragujevac_city_campus_1796799353545.jpg";
+import batumiCityImg from "@/assets/images/batumi_city_campus_1796799353420.jpg";
+
+export { batumiCityImg, georgiaCampusImg, kragujevacCityImg, tbilisiRiverImg };
 
 export type Program = {
   id: string;
@@ -62,20 +68,60 @@ export function institutionFor(program: Program) {
   return institutionByKey.get(`${program.faculty}|${program.city}`);
 }
 
+export function getCountry(program: Program): "Serbia" | "Georgia" {
+  return program.city === "Tbilisi" || program.city === "Batumi" || program.id.includes("georgia")
+    ? "Georgia"
+    : "Serbia";
+}
+
+export function getCityCountry(city: string): "Serbia" | "Georgia" {
+  return city === "Tbilisi" || city === "Batumi" ? "Georgia" : "Serbia";
+}
+
+const universityUrls: Record<string, string> = {
+  "University of Belgrade": "https://www.bg.ac.rs/en/",
+  "University of Novi Sad": "https://www.uns.ac.rs/index.php/en/",
+  "Singidunum University": "https://eng.singidunum.ac.rs/",
+  "University of Kragujevac": "https://kg.ac.rs/eng/",
+  "University of Niš": "https://www.ni.ac.rs/en/",
+  "Belgrade Metropolitan University": "https://www.metropolitan.ac.rs/en/",
+  "Specialized private institution": "https://raf.edu.rs/",
+  "European University": "https://eu.edu.ge/en",
+  "University of Georgia": "https://www.ug.edu.ge/en",
+  "Batumi Shota Rustaveli State University": "https://www.bsu.edu.ge/?lang=en",
+};
+
+export function getOfficialUniversityUrl(university: string): string | undefined {
+  return universityUrls[university];
+}
+
+export function getRecordVerificationLabel(program: Program): string {
+  if (getCountry(program) === "Georgia") {
+    return "Package estimate · Confirm 2027/28";
+  }
+  if (hasHistoricalIntake(program) && hasPublishedTuition(program)) {
+    return "2026/27 published archive";
+  }
+  if (hasHistoricalIntake(program)) {
+    return "2026/27 archive · Confirm tuition";
+  }
+  return "Confirm 2027/28 fees & intake";
+}
+
 export const usdRates = { usdPerEur: 1.0865, rsdPerUsd: 108.7111 };
 
 const usdFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 export function formatPricesAsUsd(text: string) {
-  const withUsdEur = text.replace(/€\s*([\d,]+(?:\.\d+)?)/g, (original, amountText) => {
+  const withUsdEur = text.replace(/€\s*([\d,]+(?:\.\d+)?)/g, (_original, amountText) => {
     const amount = Number(amountText.replace(/,/g, ""));
     const usd = usdFormatter.format(Math.round(amount * usdRates.usdPerEur));
-    return `Approx. $${usd} (original ${original.trim()})`;
+    return `$${usd}`;
   });
-  return withUsdEur.replace(/(\d[\d,]*(?:\.\d+)?)\s*RSD\b/gi, (original, amountText) => {
+  return withUsdEur.replace(/(\d[\d,]*(?:\.\d+)?)\s*RSD\b/gi, (_original, amountText) => {
     const amount = Number(amountText.replace(/,/g, ""));
     const usd = usdFormatter.format(Math.round(amount / usdRates.rsdPerUsd));
-    return `Approx. $${usd} (original ${original.trim()})`;
+    return `$${usd}`;
   });
 }
 
@@ -96,6 +142,9 @@ export function getProgramLevels(program: Program) {
   if (/bachelor|undergraduate/i.test(text)) levels.push("Bachelor's / undergraduate");
   if (/master/i.test(text)) levels.push("Master's");
   if (/doctoral|ph\.?d/i.test(text)) levels.push("Doctoral");
+  if (/general medicine|dentistry bds/i.test(`${program.faculty} ${text}`) && levels.length === 0) {
+    levels.push("Integrated medical / dental");
+  }
   return levels.length ? levels : ["Not specified"];
 }
 
@@ -122,7 +171,9 @@ export function getDurationYears(program: Program) {
 
 export function getTuitionDetails(program: Program) {
   const details = program.details.filter(
-    (detail) => /\btuition\b/i.test(detail) && /€|RSD|din|euro|per academic year|per 60 ECTS/i.test(detail),
+    (detail) =>
+      /\btuition\b/i.test(detail) &&
+      /\$|€|RSD|din|euro|per academic year|per year|per 60 ECTS/i.test(detail),
   );
   return details.length
     ? details.join(" ")
@@ -131,8 +182,52 @@ export function getTuitionDetails(program: Program) {
 
 export function hasPublishedTuition(program: Program) {
   return program.details.some(
-    (detail) => /\btuition\b/i.test(detail) && /€|RSD|din|euro|per academic year|per 60 ECTS/i.test(detail),
+    (detail) =>
+      /\btuition\b/i.test(detail) &&
+      /\$|€|RSD|din|euro|per academic year|per year|per 60 ECTS/i.test(detail),
   );
+}
+
+export function getCompactTuition(program: Program) {
+  if (!hasPublishedTuition(program)) return "Fee unconfirmed";
+  const sentences = program.details
+    .filter((detail) => /\btuition\b/i.test(detail))
+    .flatMap((detail) => detail.split(/(?<=[.!?])\s+/))
+    .filter(
+      (sentence) =>
+        /\btuition\b/i.test(sentence) &&
+        !/installment|non-refundable|proofs?\s+of|payment proofs/i.test(sentence),
+    );
+  const amounts = sentences
+    .flatMap((sentence) => [...sentence.matchAll(/\$(\d[\d,]*)/g)])
+    .map((match) => Number(match[1].replace(/,/g, "")))
+    .filter((value) => Number.isFinite(value) && value >= 1000);
+  if (amounts.length === 0) return "Tuition stated";
+  const min = Math.min(...amounts);
+  const max = Math.max(...amounts);
+  const unit = /per 60 ECTS/i.test(sentences.join(" ")) && !/per academic year|per year/i.test(sentences.join(" "))
+    ? "/ 60 ECTS"
+    : "/ yr";
+  return min === max
+    ? `$${usdFormatter.format(min)} ${unit}`
+    : `$${usdFormatter.format(min)}–$${usdFormatter.format(max)} ${unit}`;
+}
+
+export function getAnnualTuitionNumeric(program: Program): number | null {
+  if (!hasPublishedTuition(program)) return null;
+  const sentences = program.details
+    .filter((detail) => /\btuition\b/i.test(detail))
+    .flatMap((detail) => detail.split(/(?<=[.!?])\s+/))
+    .filter(
+      (sentence) =>
+        /\btuition\b/i.test(sentence) &&
+        !/installment|non-refundable|proofs?\s+of|payment proofs/i.test(sentence),
+    );
+  const amounts = sentences
+    .flatMap((sentence) => [...sentence.matchAll(/\$(\d[\d,]*)/g)])
+    .map((match) => Number(match[1].replace(/,/g, "")))
+    .filter((value) => Number.isFinite(value) && value >= 1000);
+  return amounts.length ? Math.min(...amounts) : null;
 }
 
 export function matchesDuration(program: Program, selectedRange: string) {
@@ -175,6 +270,7 @@ export const cities = [...new Set(programs.map((program) => program.city))].sort
 export type Place = {
   id: string;
   name: string;
+  country: "Serbia" | "Georgia";
   kicker: string;
   line: string;
   body: string;
@@ -190,9 +286,10 @@ export const places: Place[] = [
   {
     id: "belgrade-rivers",
     name: "Belgrade",
-    kicker: "Two rivers",
+    country: "Serbia",
+    kicker: "Serbia · Capital",
     line: "The capital, seen from Kalemegdan.",
-    body: "Belgrade sits where the Sava meets the Danube and holds the country’s largest concentration of universities, museums, and transport. Faculties are spread across the city, so the neighbourhood you choose changes the whole student week.",
+    body: "Belgrade sits where the Sava meets the Danube and holds Serbia’s largest concentration of universities, museums, and transport. Faculties are spread across the city, so the neighbourhood you choose shapes your whole student week.",
     image: "/media/belgrade-rivers.jpg",
     alt: "The Victor monument at Kalemegdan looking over the Sava and Danube in Belgrade",
     credit: "Radosław Botev",
@@ -202,24 +299,26 @@ export const places: Place[] = [
     licenseHref: "https://creativecommons.org/licenses/by/3.0/pl/deed.en",
   },
   {
-    id: "belgrade-sava",
-    name: "Belgrade",
-    kicker: "After dark",
-    line: "Saint Sava against a deep blue night.",
-    body: "The illuminated Church of Saint Sava is the city’s most unmistakable silhouette. Around it: late trams, museums, and the densest mix of English-taught faculties in the directory.",
-    image: "/media/belgrade-saint-sava.jpg",
-    alt: "The illuminated Church of Saint Sava in Belgrade at night",
-    credit: "Petar Milošević",
-    creditHref: "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava_(Belgrade,_Serbia).jpg",
-    license: "CC BY-SA 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/",
+    id: "tbilisi-skyline",
+    name: "Tbilisi",
+    country: "Georgia",
+    kicker: "Georgia · Capital",
+    line: "Mtkvari River and the Bridge of Peace in golden light.",
+    body: "Tbilisi stretches along the Mtkvari River beneath the Caucasus foothills, pairing centuries-old neighbourhoods with active English-taught medical and dental campuses at European University and the University of Georgia.",
+    image: tbilisiRiverImg,
+    alt: "Tbilisi overlooking the Mtkvari River, Bridge of Peace, and Caucasus foothills",
+    credit: "",
+    creditHref: "",
+    license: "",
+    licenseHref: "",
   },
   {
     id: "novi-sad-night",
     name: "Novi Sad",
-    kicker: "Riverside",
+    country: "Serbia",
+    kicker: "Serbia · Danube",
     line: "The Danube from Petrovaradin.",
-    body: "Novi Sad is a university city with a life of its own: the Danube, Petrovaradin Fortress, and a strong Vojvodina cultural mix of languages, food, and architecture.",
+    body: "Novi Sad is a major university city with a strong identity of its own: the Danube, Petrovaradin Fortress, walkable streets, and a rich Vojvodina mix of languages, food, and architecture.",
     image: "/media/novi-sad-danube.jpg",
     alt: "Night view of Novi Sad and the Danube from Petrovaradin Fortress",
     credit: "Skelanard",
@@ -229,24 +328,40 @@ export const places: Place[] = [
     licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
-    id: "novi-sad-street",
-    name: "Novi Sad",
-    kicker: "On foot",
-    line: "A coral library on a pedestrian street.",
-    body: "Dunavska street is the everyday version of the city: cafés, a city library, and a campus you can cross without a long commute. A different pace from the capital, not a smaller copy of it.",
-    image: "/media/novi-sad-library.jpg",
-    alt: "A historic coral library building on a pedestrian street in Novi Sad",
-    credit: "Tournasol7",
-    creditHref: "https://commons.wikimedia.org/wiki/File:Dunavska_1_in_Novi_Sad_(1).jpg",
-    license: "CC BY 4.0",
-    licenseHref: "https://creativecommons.org/licenses/by/4.0/",
+    id: "tbilisi-campus",
+    name: "Tbilisi",
+    country: "Georgia",
+    kicker: "Georgia · Campus Life",
+    line: "International medical & university cohorts in Tbilisi.",
+    body: "Students from South Asia, the Middle East, Africa, and Europe study General Medicine and Dentistry BDS in Tbilisi, sharing apartment districts in Saburtalo and Vake and completing clinical training across local teaching hospitals.",
+    image: georgiaCampusImg,
+    alt: "International university students walking across a sunlit stone campus in Tbilisi, Georgia",
+    credit: "",
+    creditHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "tbilisi",
+    name: "Tbilisi",
+    country: "Georgia",
+    kicker: "Georgia · Old Town",
+    line: "Old Tbilisi beneath the Narikala fortress.",
+    body: "Tbilisi combines a historic hillside old town with a fast-growing international student community, distinct D3 study visa and residence-permit steps, and competitive annual US-dollar tuition packages.",
+    image: "/media/tbilisi-old-town.jpg",
+    alt: "Old Tbilisi town overlooking the river and Narikala fortress",
+    credit: "GeoO",
+    creditHref: "https://commons.wikimedia.org/wiki/File:Old_Tbilisi_town_in_Tbilisi,_Georgia.jpg",
+    license: "CC BY-SA 4.0",
+    licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     id: "nis",
     name: "Niš",
-    kicker: "The south",
+    country: "Serbia",
+    kicker: "Serbia · The south",
     line: "A fortress that is still a city gate.",
-    body: "Niš connects students to the south. The stone fortress is part of the walk into town, and Roman-era Mediana sits on the edge of everyday student life rather than behind a museum rope.",
+    body: "Niš connects students to southern Serbia. The stone fortress sits along the walk into town, and lower living costs make it an attractive alternative to larger capitals.",
     image: "/media/nis-fortress.jpg",
     alt: "The stone entrance gate to Niš Fortress under a blue sky",
     credit: "MrPanyGoff; credited to Plamen Agov",
@@ -255,11 +370,26 @@ export const places: Place[] = [
     licenseHref: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
   {
+    id: "batumi-coast",
+    name: "Batumi",
+    country: "Georgia",
+    kicker: "Georgia · Black Sea",
+    line: "Coastal university living on the Black Sea.",
+    body: "Batumi offers English-taught Medical Doctor (MD) study at Batumi Shota Rustaveli State University alongside walkable waterfront avenues and lower everyday costs than Tbilisi.",
+    image: batumiCityImg,
+    alt: "Palm-lined Batumi waterfront boulevard and Black Sea coastline in Georgia",
+    credit: "",
+    creditHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
     id: "subotica",
     name: "Subotica",
-    kicker: "The north",
+    country: "Serbia",
+    kicker: "Serbia · The north",
     line: "Secession colour on the Hungarian borderlands.",
-    body: "Subotica is known for Secession-era architecture and a Serbian-Hungarian cultural setting. The Faculty of Economics has deep roots here, even when some English-taught classes meet in Novi Sad.",
+    body: "Subotica is known for Secession-era architecture and a Serbian-Hungarian cultural setting. Its Faculty of Economics has deep roots here, alongside English-taught sessions held in Novi Sad.",
     image: "/media/subotica-palace.jpg",
     alt: "The ornate yellow and green facade of Raichle Palace in Subotica",
     credit: "Aktron",
@@ -269,21 +399,32 @@ export const places: Place[] = [
   },
 ];
 
-export const tbilisiPlace: Place = {
-  id: "tbilisi",
-  name: "Tbilisi",
-  kicker: "Georgia",
-  line: "Old Tbilisi beneath the Narikala fortress.",
-  body: "Tbilisi combines a historic hillside old town with a growing international university and student scene. European University and University of Georgia have General Medicine and Dentistry options in the directory.",
-  image: "/media/tbilisi-old-town.jpg",
-  alt: "Old Tbilisi town overlooking the river and Narikala fortress",
-  credit: "GeoO",
-  creditHref: "https://commons.wikimedia.org/wiki/File:Old_Tbilisi_town_in_Tbilisi,_Georgia.jpg",
-  license: "CC BY-SA 4.0",
-  licenseHref: "https://creativecommons.org/licenses/by-sa/4.0/",
-};
+function placeById(id: string): Place {
+  return places.find((item) => item.id === id) ?? places[0];
+}
 
-export const destinationPlaces: Place[] = [...places, tbilisiPlace];
+export const destinationPlaces: Place[] = [
+  placeById("belgrade-rivers"),
+  placeById("tbilisi"),
+  placeById("novi-sad-night"),
+  placeById("batumi-coast"),
+  placeById("nis"),
+  {
+    id: "kragujevac",
+    name: "Kragujevac",
+    country: "Serbia",
+    kicker: "Serbia · Central",
+    line: "Central Serbia’s university & medical sciences hub.",
+    body: "Kragujevac hosts the University of Kragujevac’s Faculty of Medical Sciences, Economics, and Engineering alongside regional clinical teaching and moderate monthly housing costs.",
+    image: kragujevacCityImg,
+    alt: "Historic brick and stone academic facade on a sunlit square in Kragujevac, Serbia",
+    credit: "",
+    creditHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  placeById("subotica"),
+];
 
 export const catalogAdditions = [
   {
@@ -351,3 +492,58 @@ export const steps = [
     text: "Use the selected institution's official application process. Verify every fee and deadline directly before applying or paying.",
   },
 ];
+
+export const countryArrivalGuides = {
+  serbia: {
+    label: "Serbia",
+    note: "Serbian immigration and ENIC/NARIC recognition timelines vary by faculty, city, and nationality.",
+    items: [
+      {
+        stage: "Before applying",
+        title: "ENIC/NARIC recognition & Apostille",
+        text: "Validate secondary or university diplomas (Apostille/full legalization), prepare notarized Serbian translations, and file ENIC/NARIC qualification recognition ahead of faculty deadlines.",
+      },
+      {
+        stage: "After an offer",
+        title: "First tuition installment & seat confirmation",
+        text: "Pay the required registration fee or first tuition installment directly to the faculty bank account, submit entrance-exam/English proof, and obtain your official enrollment certificate.",
+      },
+      {
+        stage: "Before travelling",
+        title: "Serbian D-type study visa",
+        text: "Check whether your passport requires a Serbian D-type long-stay visa at your nearest Serbian embassy/consulate using your enrollment letter, housing proof, and bank statements.",
+      },
+      {
+        stage: "First days on campus",
+        title: "White card (Beli Karton) & temporary residence",
+        text: "Register your residential address within 24 hours of arrival with local police (or via your landlord), then apply for your temporary student residence permit and health insurance.",
+      },
+    ],
+  },
+  georgia: {
+    label: "Georgia",
+    note: "Supplied Georgia packages list typical one-time approval and residence fees (~$1,400 total); verify exact official rates directly.",
+    items: [
+      {
+        stage: "Before applying",
+        title: "EQE & Ministry of Education approval",
+        text: "Submit school transcripts, passport copy, and online interview verification so the university can process Georgian National Center for Educational Quality Enhancement (EQE) & Ministry recognition.",
+      },
+      {
+        stage: "After an offer",
+        title: "Ministry decree & official invitation",
+        text: "Once the Rector’s order and Ministry enrollment decree are issued, settle initial tuition or package deposits directly per written invoice and receive your official invitation letter.",
+      },
+      {
+        stage: "Before travelling",
+        title: "Georgian D3 study visa",
+        text: "If your nationality requires an entry visa, apply for a D3 category study visa via the Georgian consular portal or embassy with your Ministry decree, accommodation booking, and insurance.",
+      },
+      {
+        stage: "First days on campus",
+        title: "TRC residence extension & local setup",
+        text: "Complete document translation/notarization in Tbilisi or Batumi, file for a one-year student residence card (TRC) before your entry stay expires, and activate a local SIM and metro/transit card.",
+      },
+    ],
+  },
+} as const;

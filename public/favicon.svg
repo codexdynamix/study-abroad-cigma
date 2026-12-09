@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Study Abroad">
-  <rect width="32" height="32" rx="7" fill="#17342f"/>
-  <path fill="#f1f4ee" d="M6.5 22.2h19v3H6.5z"/>
-  <path fill="#f1f4ee" d="M8.2 22.4c.2-6.2 3.4-10.2 7.8-10.2s7.6 4 7.8 10.2H8.2z"/>
-  <circle cx="16" cy="8.3" r="2.15" fill="#d1643a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Study Abroad | Cigma">
+  <rect width="32" height="32" rx="7" fill="#0f172a"/>
+  <rect x="2" y="2" width="28" height="28" rx="5.5" fill="none" stroke="#1e293b" stroke-width="1"/>
+  <path fill="#f8fafc" d="M7 22.5h18v2.6H7z"/>
+  <path fill="#f8fafc" d="M8.6 22.7c.25-5.9 3.3-9.7 7.4-9.7s7.15 3.8 7.4 9.7H8.6z"/>
+  <circle cx="16" cy="8.8" r="2.2" fill="#3b82f6"/>
 </svg>

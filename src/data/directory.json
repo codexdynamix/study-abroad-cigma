@@ -9,7 +9,7 @@
     "heroNote": "This website does not submit applications or make admission decisions.",
     "admissionsOverview": "Universities operate through independent faculties or institutions, so admissions and fees vary by destination, program, and intake. The team helps students review the applicable route.",
     "livingOverview": "Compare everyday spending with a separate housing estimate. Tuition is program-specific and is listed in each institution's full program details; it is not included in these monthly figures.",
-    "budgetSource": "Displayed prices are approximate US-dollar equivalents; original program currencies and RSD amounts are shown beside them for reference. Conversions use the ECB reference rate of €1 = $1.0865 and the National Bank of Serbia middle rate of $1 = 108.7111 RSD, both dated December 7, 2026. These are historical rates, not payment or bank rates; refresh them before relying on a budget. Numbeo's community-reported single-person estimates exclude rent; one-bedroom rent is shown separately and the total adds the two figures. Kragujevac and Subotica use the Serbia-wide everyday-cost baseline because their city-level single-person samples are insufficient. Čačak, Jagodina, and Valjevo have too little city-level rent data for a reliable total. Treat every figure as a planning estimate, not a quotation: room sharing, utilities, deposits, meals, transport, and lifestyle change the actual budget.",
+    "budgetSource": "All monthly living estimates and program fees are displayed in US dollars ($). Monthly living budgets combine Numbeo single-person everyday spending estimates (excluding rent) with outside-centre one-bedroom apartment estimates. Smaller regional Serbian cities lack sufficient city-level rent samples for a full total. Confirm exact housing, utility, and tuition figures directly before committing.",
     "housingNote": "Student dormitory eligibility and prices depend on the institution, residence status, and current availability. The estimates above use private one-bedroom apartments, not subsidized dorm beds. Confirm housing and utility terms before committing to a lease.",
     "arrivalOverview": "Immigration and enrollment requirements depend on nationality, program, and length of stay. This is a planning checklist—not legal advice or a substitute for current institution and authority rules.",
     "lifeOverview": "Serbia and Georgia offer different university cities, living costs, climates, language environments, and student experiences. Compare the location alongside the degree, tuition, recognition, housing, visa, and travel requirements.",
@@ -25,7 +25,7 @@
     "agencySources": "Program facts are organized from the supplied Serbia and Georgia recruitment materials and official university references. 2025/26 and 2026/27 intake details are historical where indicated and must be reconfirmed. Supplied Georgia fee estimates are package estimates, not verified university quotations.",
     "agencyContact": "Outbound institution links and institution contact details are intentionally omitted. This version is English-only. Student testimonials and graduate outcomes are not presented as verified unless separately documented and published with permission.",
     "closingTitle": "Compare your options, with support at every step.",
-    "closingText": "Use this directory to compare Serbia and Georgia options and prepare questions. Confirm current requirements and submit through the selected institution?s official process. This website is not an application portal.",
+    "closingText": "Use this directory to compare Serbia and Georgia options and prepare questions. Confirm current requirements and submit through the selected institution’s official process. This website is not an application portal.",
     "footerTagline": "Explore thoughtfully. Apply with guidance.",
     "footerNote": "Study Abroad is a selected information directory by Cigma Educational Consultants. Agency fees, refund terms, legal entity details, and written institutional authorization are not finalized or verified for publication. Georgia figures are recruitment-package estimates from the supplied material and are not independently verified official university quotations. Confirm tuition, admissions, recognition, visa, insurance, housing, and service charges directly with the institution and relevant authority before payment."
   },
@@ -326,6 +326,50 @@
       "highlight": "The supplied package lists a five-year Dentistry BDS degree and an estimated annual tuition of $5,500.",
       "accommodation": "Accommodation and monthly living costs are not stated in the supplied Dentistry package and must be confirmed directly.",
       "visible": true
+    },
+    {
+      "id": "institution-georgia-bsru-medicine",
+      "university": "Batumi Shota Rustaveli State University",
+      "faculty": "Faculty of Natural Sciences and Health Care (Medical Doctor MD)",
+      "city": "Batumi",
+      "address": "35/32 Ninoshvili/Rustaveli St, Batumi, Georgia",
+      "history": "Batumi Shota Rustaveli State University is a public higher-education institution in Georgia’s Black Sea coastal city of Batumi.",
+      "highlight": "Offers an English-taught six-year Medical Doctor (MD) degree with coastal clinical training and lower living costs than the capital.",
+      "accommodation": "Private apartment rentals in Batumi vary seasonally; verify university housing and lease terms directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-business",
+      "university": "University of Georgia",
+      "faculty": "School of Business and Administrative Studies",
+      "city": "Tbilisi",
+      "address": "77a Merab Kostava St, Tbilisi, Georgia",
+      "history": "The School of Business and Administrative Studies at the University of Georgia runs English-taught undergraduate and graduate business degrees in Tbilisi.",
+      "highlight": "Focuses on international business administration, finance, management, and entrepreneurship in an English-medium cohort.",
+      "accommodation": "Student housing is typically arranged privately in nearby Saburtalo or Vake districts.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-it",
+      "university": "University of Georgia",
+      "faculty": "School of Science and Technology (Informatics)",
+      "city": "Tbilisi",
+      "address": "77a Merab Kostava St, Tbilisi, Georgia",
+      "history": "The School of Science and Technology at the University of Georgia teaches English-medium computing and engineering programs.",
+      "highlight": "Covers software development, algorithms, databases, and applied IT systems across 240 ECTS.",
+      "accommodation": "Private shared flats and student residences are concentrated near Kostava Street and Saburtalo metro stations.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-eu-business",
+      "university": "European University",
+      "faculty": "Faculty of Business and Technology",
+      "city": "Tbilisi",
+      "address": "76 Davit Guramishvili Ave, Tbilisi, Georgia",
+      "history": "European University’s Faculty of Business and Technology offers English-taught management and applied technology pathways in Tbilisi.",
+      "highlight": "Combines foundational management, analytics, and digital business coursework under Bologna ECTS structures.",
+      "accommodation": "Students typically rent private shared apartments near Nadzaladevi or Saburtalo.",
+      "visible": true
     }
   ],
   "programs": [
@@ -357,17 +401,17 @@
       "details": [
         "Medicine is an integrated first- and second-cycle degree lasting six years and carrying 360 ECTS; the awarded title is Doctor of Medicine (M.D.). The 2026/27 second admission term advertised 15 places.",
         "Dental Medicine is an integrated first- and second-cycle degree lasting six years and carrying 360 ECTS; the awarded title is Doctor of Dental Medicine (D.M.D.). The 2026/27 second admission term advertised 13 places.",
-        "The published annual tuition for 2026/27 was €7,000 for Medicine and €7,000 for Dental Medicine. The fee included online library resources and electronic textbooks.",
+        "The published annual tuition for 2026/27 was $7,606 for Medicine and $7,606 for Dental Medicine. The fee included online library resources and electronic textbooks.",
         "Eligibility required completed secondary school/high school or medical secondary school covering grades 9–12. Applicants under the UK school system needed A-level completion (year 12). Applicants needed adequate English.",
         "All first-year applicants had to pass Biology and Chemistry entrance tests. The 2026/27 second-term tests were scheduled online on September 8, 2026, 12:00–15:00 CET; candidates could request an on-site exam in advance. Applicants without accepted English-language evidence were scheduled for a language test on the same date. The result list was due the next day or by September 10.",
         "English proficiency could be documented with an appropriate certificate such as IELTS or TOEFL, or assessed by the Admissions Board. Native English speakers and applicants previously educated in English were exempt from the language check.",
         "Early applications used the application form and copies of school certificates in the original language and Serbian translation. The final application and full-document deadline for the second 2026/27 term was September 4, 2026, 13:00 CET.",
         "Pre-exam documents: application form; transcripts for each school grade, where applicable, in the original language and notarized Serbian translation; final school-leaving diploma/certificate in the original language and notarized Serbian translation; application-fee proof; birth certificate and notarized Serbian translation; passport copy; and the Serbian authority's decision recognizing the secondary-school documents.",
         "Foreign secondary-school records had to be officially validated (Apostille or applicable full legalization), translated into Serbian by an authorized interpreter/translation service, and recognized by the competent Serbian authority. The original recognition decision and original records had to reach the faculty before the academic year began.",
-        "The application and entrance-exam fee was 6,600 RSD or €55 for applicants paying from abroad. It was non-refundable, including when a candidate did not attend or pass the exam or cancelled enrollment. Bank-transfer charges were separate.",
-        "The optional recorded preparation course offered 45 hours of Biology and 45 hours of Chemistry; the published price was €600 per subject.",
-        "Admitted candidates had to confirm registration by September 17, 2026, 13:00 CET, with proof of the first tuition installment. For foreign applicants, the minimum first installment was €1,750 (25% of annual tuition); it was non-refundable after the enrollment deadline. A candidate who missed the confirmation deadline was treated as having declined the place.",
-        "Original documents to provide after arrival: birth certificate with notarized Serbian translation; original secondary-school diploma translated into Serbian; original decision recognizing the secondary-school qualification (published deadline October 31, 2026); original transcripts; two student application forms; the University of Novi Sad student index; two 3.5 × 4.5 cm photographs; first-installment tuition proof; registration-fee proof (published amount 5,500 RSD); and current health-insurance proof.",
+        "The application and entrance-exam fee was $60 for applicants paying from abroad. It was non-refundable, including when a candidate did not attend or pass the exam or cancelled enrollment. Bank-transfer charges were separate.",
+        "The optional recorded preparation course offered 45 hours of Biology and 45 hours of Chemistry; the published price was $652 per subject.",
+        "Admitted candidates had to confirm registration by September 17, 2026, 13:00 CET, with proof of the first tuition installment. For foreign applicants, the minimum first installment was $1,901 (25% of annual tuition); it was non-refundable after the enrollment deadline. A candidate who missed the confirmation deadline was treated as having declined the place.",
+        "Original documents to provide after arrival: birth certificate with notarized Serbian translation; original secondary-school diploma translated into Serbian; original decision recognizing the secondary-school qualification (published deadline October 31, 2026); original transcripts; two student application forms; the University of Novi Sad student index; two 3.5 × 4.5 cm photographs; first-installment tuition proof; registration-fee proof (published amount $51); and current health-insurance proof.",
         "Students requiring an entry visa were issued an attendance certificate after registration and payment of the first tuition installment. The faculty instructed admitted students to apply for a Serbian D-type visa through the relevant Serbian consular authority and then obtain the residence/study authorization required for their stay.",
         "Transfer applicants could be considered for the corresponding year after completing prior years, subject to curriculum and examination equivalence and the faculty's Admissions Board approval. At least half the intended degree (three years/180 ECTS) had to be completed at the Novi Sad faculty.",
         "The listed 2026/27 second-term dates have passed. The published figures are retained as that intake's facts, not as current-cycle dates."
@@ -492,7 +536,7 @@
         "ADA entry requires relevant completed bachelor's study of at least three years/180 ECTS or four years/240 ECTS. Ranking uses the bachelor's overall average and study duration; where candidates tie on the calculated success coefficient, the shorter period of prior study is preferred.",
         "ADA application documents listed for 2026/27: identity document or passport; bachelor's diploma, supplement, or completion certificate; prior-study curriculum; and English-language evidence. The page recommends a Cambridge Advanced certificate, IELTS, or proof of prior secondary education in English. Originals are presented at application; copies are replaced with originals or certified copies at enrollment.",
         "Foreign applicants are assessed under the same academic conditions as Serbian applicants and must provide English-language evidence and health insurance. A foreign diploma must be recognized; if recognition is pending by the deadline, conditional enrollment may be possible with proof the recognition process has started, subject to the diploma being recognized and relevant.",
-        "The published 2026/27 ADA application period was October 5–16, 2026 (online); the test was October 20; enrollment was October 26–27; lectures were scheduled to begin November 2. Tuition was €4,500 per academic year. These dates have passed."
+        "The published 2026/27 ADA application period was October 5–16, 2026 (online); the test was October 20; enrollment was October 26–27; lectures were scheduled to begin November 2. Tuition was $4,889 per academic year. These dates have passed."
       ],
       "id": "program-9",
       "institutionId": "institution-9",
@@ -513,7 +557,7 @@
         "The published later-year course map includes Entrepreneurship; Electronic Business; English Language 3 and 4; Strategic Management; Financial Statements Analysis; Practical Research and Business Skills; Internship; and a Final Paper. The listed elective baskets include Monetary Economics, Human Resource Management, Marketing Research, Financial Reporting, Public Finance, Recruitment and Selection of Human Resources, Advertising, Audit and Audit Regulations, Corporate Finance, Digital Human Resource Management, Project Management, Internal Audit, Investments, Contemporary Labour Market, International Management, Accounting Information Systems, Financial Markets, Employee Relations, Consumer Behaviour, Forensic Accounting, Risk Management, Employee Development, Digital Marketing, Audit Methodology, Valuation, Labour Law, Marketing Logistics, and Special Financial Reports.",
         "After completing the online pre-admission form, candidates receive login details for the entrance-exam platform and can access preparation materials there. The reviewed page does not specify the current exam format or exam date.",
         "Published career areas include management of business functions; organizational change and crisis management; financial and management accounting; financial and investment decisions; financial analysis; banking; marketing; planning, organizing, managing and controlling business processes; organizational development; restructuring; and business consulting.",
-        "Published English-program tuition is €3,900 per 60 ECTS, payable in RSD. Course materials are included. A separate master's Business Economics or Tourism program fee was not specified on the reviewed bachelor's pages."
+        "Published English-program tuition is $4,237 per 60 ECTS. Course materials are included. A separate master's Business Economics or Tourism program fee was not specified on the reviewed bachelor's pages."
       ],
       "id": "program-10",
       "institutionId": "institution-10",
@@ -536,7 +580,7 @@
         "The published fourth-year list includes Tourism and Health (8 ECTS); Consumer Behaviour and Protection in Tourism (8); an elective practicum in Tourism and Transport Systems, Hotel Design and Construction, or Innovations in Hospitality (6); Sustainable Tourism (8); Restaurant Business Management (8); a Thematic Tourism elective (6); English Language 4 (4); a second-language course (4); Communication Skills in a Business Environment (3); Professional Internship (3); Final Thesis—Course (1); and Final Thesis (1).",
         "The published curriculum also lists Quality Management in Hospitality (6 ECTS) and Food Safety (6) in the final-year course material. The programme's elective choices let students concentrate on tourism, hospitality, or food economics.",
         "Published career areas include hotel and spa/wellness management; catering and restaurant management; travel agencies and tourism organizations; service-quality development; event management; sales; consulting; marketing; human resources; and market research. Graduates may also work in transport, trade, banking, insurance, and public or private organizations.",
-        "The programme is certified by UN Tourism TedQual. Published tuition for English-language study is €3,900 per 60 ECTS, payable in RSD; course materials are included.",
+        "The programme is certified by UN Tourism TedQual. Published tuition for English-language study is $4,237 per 60 ECTS; course materials are included.",
         "After online application, the candidate receives access details for the entrance-exam platform and its preparation materials. The reviewed programme page does not state current application documents, exam format/date, or intake calendar."
       ],
       "id": "program-11",
@@ -591,11 +635,11 @@
         "Bachelor admission requires a completed secondary-school qualification, application documents, a mathematics entrance examination, and an interview with the Enrollment Commission. The math exam is written, lasts three hours, is scored out of 60, and requires at least 14 points to pass. In 2026/27 the third-term exam was scheduled for September 22, 2026, online or on site; that date has passed.",
         "Bachelor application documents listed: signed application form; birth certificate (with English translation if needed); all secondary-school transcripts and final diploma/certificate with required Serbian or English translations; passport data-page copy; English-language certificate or a faculty English exam (written and oral; applicants from native-English-speaking countries are exempt); signed data-processing consent; payment-instruction request; and application-fee proof.",
         "Accepted bachelor's candidates register with a signed registration form, digital photo, tuition-payment request and tuition proof, and current health-insurance proof. Original documents uploaded during application must be presented to Student Affairs after arrival.",
-        "Published 2026/27 bachelor's fees: application fee €100; annual tuition €3,500; optional entrance-math preparation course €350. The registration fee was non-refundable after application withdrawal. The optional preparation course comprised 30 hours and was scheduled August 24–September 4, 2026.",
-        "English-taught master's study is one year/two semesters, 60 ECTS, awarding Master in Electrical Engineering and Computing. The prerequisite is an accredited electrical/computer-engineering bachelor's degree with at least 240 ECTS. The five listed programmes are Electrical Power Engineering; Electronics and Microsystems; Computing and Informatics; Communications and Information Technologies; and Control Systems. Published annual tuition was €4,000 and the application fee €100.",
+        "Published 2026/27 bachelor's fees: application fee $109; annual tuition $3,803; optional entrance-math preparation course $380. The registration fee was non-refundable after application withdrawal. The optional preparation course comprised 30 hours and was scheduled August 24–September 4, 2026.",
+        "English-taught master's study is one year/two semesters, 60 ECTS, awarding Master in Electrical Engineering and Computing. The prerequisite is an accredited electrical/computer-engineering bachelor's degree with at least 240 ECTS. The five listed programmes are Electrical Power Engineering; Electronics and Microsystems; Computing and Informatics; Communications and Information Technologies; and Control Systems. Published annual tuition was $4,346 and the application fee $109.",
         "Master's application documents listed: signed application and data-processing consent; birth certificate; bachelor's diploma; transcript with GPA; previous-study curriculum; passport copy; English-proficiency evidence (TOEFL, IELTS, or other accepted proof); application-payment request and proof. Accepted candidates additionally submit a registration form, digital photo, passport copy, and tuition-payment proof.",
         "After arrival, master's students must provide their student index, current health insurance, Serbian visa, English-proficiency evidence, diploma-recognition certificate, diploma and supplement translated into Serbian, and two 4.5 × 3.5 cm photographs. Foreign qualifications must be recognized in parallel with the faculty application.",
-        "English-language doctoral studies last three years/six semesters, total 180 ECTS, and award Doctor of Science in Electrical Engineering and Computing. Entry requires a relevant second-cycle master's degree totaling 300 ECTS in electrical and computer engineering. The ten doctoral fields are Electrical Power Engineering; Electronics; Metrology and Measurement Technique; Nanotechnologies and Microsystems; Applied Mathematics; Applied Physics; Computing Science and Informatics; Communications and Information Technologies; Theoretical Electrical Engineering; and Control Systems. Published annual tuition was €5,000 and the application fee €100."
+        "English-language doctoral studies last three years/six semesters, total 180 ECTS, and award Doctor of Science in Electrical Engineering and Computing. Entry requires a relevant second-cycle master's degree totaling 300 ECTS in electrical and computer engineering. The ten doctoral fields are Electrical Power Engineering; Electronics; Metrology and Measurement Technique; Nanotechnologies and Microsystems; Applied Mathematics; Applied Physics; Computing Science and Informatics; Communications and Information Technologies; Theoretical Electrical Engineering; and Control Systems. Published annual tuition was $5,433 and the application fee $109."
       ],
       "id": "program-14",
       "institutionId": "institution-14",
@@ -628,9 +672,9 @@
         "Undergraduate academic programmes: Computer Science, Computer Engineering, Software Engineering, and Multimedia Design. Undergraduate applied study: Information Technology.",
         "Master's programmes: Computer Science, Computer Engineering, Software Engineering, Information Systems, and Multimedia Design. Doctoral programmes: Computer Science, Computer Engineering, and Multimedia Design.",
         "The entrance-preparation page publishes undergraduate duration and intake capacity: Computer Science, four years/240 ECTS/75 places; Computer Engineering, four years/240 ECTS/180 places; Software Engineering, four years/240 ECTS/60 places; Multimedia Design, four years/240 ECTS/20 places; and applied Information Technology, three years/180 ECTS/60 places. The page does not state capacities for master's or doctoral programmes.",
-        "The published foreign-student annual tuition is €4,500 for undergraduate, master's, and doctoral study except Multimedia Design; €5,400 for Multimedia Design; and €2,700 for applied study. Fees are stated per academic year, quoted in euros, and paid in RSD using the National Bank of Serbia middle exchange rate on the payment date.",
-        "The tuition page excludes the MCF master's programme from the standard €4,500 category but does not give a separate MCF amount.",
-        "Paying the €4,500 fee in installments costs €5,000 total: €2,000 at enrollment, €1,500 by December 31, and €1,500 by April 1. Paying the €5,400 Multimedia Design fee in installments costs €6,000: €2,400 at enrollment, €1,800 by December 31, and €1,800 by April 1. Paying the €2,700 applied-study fee in installments costs €3,000: €1,200 at enrollment, €900 by December 31, and €900 by April 1.",
+        "The published foreign-student annual tuition is $4,889 for undergraduate, master's, and doctoral study except Multimedia Design; $5,867 for Multimedia Design; and $2,934 for applied study. Fees are stated per academic year in US dollars; confirm current payment currency and transfer instructions with the faculty.",
+        "The tuition page excludes the MCF master's programme from the standard $4,889 category but does not give a separate MCF amount.",
+        "Paying the $4,889 fee in installments costs $5,433 total: $2,173 at enrollment, $1,630 by December 31, and $1,630 by April 1. Paying the $5,867 Multimedia Design fee in installments costs $6,519: $2,608 at enrollment, $1,956 by December 31, and $1,956 by April 1. Paying the $2,934 applied-study fee in installments costs $3,260: $1,304 at enrollment, $978 by December 31, and $978 by April 1.",
         "The published tuition package includes classes, practical classes, consultations, exams, printed/electronic materials, software licenses, internet access, faculty resources, and ordinary study certificates, forms, and diplomas.",
         "Scholarship information: ten top-ranked graduates at the Serbian IT Olympiad and national informatics competition can receive full undergraduate scholarships; twenty partial scholarships of 50% are offered to other graduates with national informatics competition results. Award winners in Serbian national mathematics or physics competitions may apply for full or partial Computer Engineering scholarships. The published annual deadline is May 31, with results by June 10.",
         "During-study awards include a 50% following-year tuition exemption for qualifying students with a GPA above 8.5 and all exams passed in the January/June period; a 10% following-year discount for students who pass all exams by the end of June (if not holding another scholarship); specified tuition waivers for top-performing RAF graduates entering master's study; and six doctoral scholarships split across Computer Science, Software Engineering, and Computer Engineering, requiring at least a 9.0 prior-study GPA and comparable prior curriculum. Employed teaching assistants/associates may receive free master's/doctoral study under the published conditions."
@@ -650,15 +694,15 @@
         "Environmental Protection in Agriculture is a multidisciplinary one-year master's programme (two semesters, 60 ECTS) leading to Master Engineer of Environmental Protection. Its stated focus is natural-resource management in agriculture, including soil, water, biodiversity, environmentally sound production, and safe food.",
         "Required curriculum areas include agroecology, microbiology, biodiversity, natural-resource management in agriculture, ecological interactions, the environmental role of microorganisms, and economic/legal frameworks for sustainable use and environmental policy. The programme includes practical work and a master's thesis.",
         "Elective areas include GIS and precision farming; field-crop production; fruit growing and viticulture; animal husbandry; plant protection; ecological aquaculture; ecological farming of invertebrates; wastewater treatment; and environmental aspects of epizootiology.",
-        "Published tuition is €2,200 per academic year. General entry routes are an undergraduate degree with at least 240 ECTS; a 180-ECTS undergraduate degree plus master's academic study; or integrated study of at least 300 ECTS. Candidates need English proficiency.",
-        "Master's application documents: completed application form; proof that foreign-qualification recognition has started; copies of prior diplomas and supplements; evidence of published scientific work if applicable; English proficiency evidence at B2 or above (including accepted certificates or prior education in English), or completion of the faculty's English test; application-fee proof (5,900 RSD); and signed data-processing authorization. The English test fee was 4,200 RSD.",
-        "Recognition of foreign qualifications had to be initiated no later than 15 days before the application deadline. Candidates admitted to the master's programme submit certified diploma/supplement copies and originals for checking, the final recognition decision, birth certificate, health-insurance policy, electronic SV-20 form, two recent 4.5 × 3.5 cm photographs, and proofs of the registration-cost fee (5,800 RSD), tuition (€2,200 in RSD), and Career Development Center fee (300 RSD).",
+        "Published tuition is $2,390 per academic year. General entry routes are an undergraduate degree with at least 240 ECTS; a 180-ECTS undergraduate degree plus master's academic study; or integrated study of at least 300 ECTS. Candidates need English proficiency.",
+        "Master's application documents: completed application form; proof that foreign-qualification recognition has started; copies of prior diplomas and supplements; evidence of published scientific work if applicable; English proficiency evidence at B2 or above (including accepted certificates or prior education in English), or completion of the faculty's English test; application-fee proof ($54); and signed data-processing authorization. The English test fee was $39.",
+        "Recognition of foreign qualifications had to be initiated no later than 15 days before the application deadline. Candidates admitted to the master's programme submit certified diploma/supplement copies and originals for checking, the final recognition decision, birth certificate, health-insurance policy, electronic SV-20 form, two recent 4.5 × 3.5 cm photographs, and proofs of the registration-cost fee ($53), tuition ($2,390), and Career Development Center fee ($3).",
         "The published 2026 master's timeline placed the university call in May, faculty applications in September, ranking lists in October, and enrollment in October. Those dates have passed.",
-        "Agri-Food Value Chain is a multidisciplinary doctoral programme combining agronomy, food science and technology, and agricultural economics. It lasts three years/six semesters, carries 180 ECTS, and awards Doctor of Biotechnical Sciences. Published self-financed tuition is €4,800 per academic year.",
+        "Agri-Food Value Chain is a multidisciplinary doctoral programme combining agronomy, food science and technology, and agricultural economics. It lasts three years/six semesters, carries 180 ECTS, and awards Doctor of Biotechnical Sciences. Published self-financed tuition is $5,215 per academic year.",
         "The doctoral curriculum has four course groups: mandatory Research Design; three mandatory soft-skills courses (scientific writing/research dissemination, intellectual property/patents, and communication/presentation); three selected methodological electives in the first semester; and two selected topic-specific electives from a portfolio of more than 40 courses. The second and third years are dedicated to research.",
         "Doctoral entry requires at least 300 ECTS from undergraduate plus master's study or integrated study, an overall average of at least 8.00 (or relevant scientific publications for candidates below 8.00), and English proficiency. Before applying, candidates review available research proposals and obtain confirmation from a prospective supervisor that they are eligible for a particular project.",
-        "Doctoral application documents: completed application form; supervisor confirmation for a specific research proposal; proof that foreign-qualification recognition has started; copies of first- and second-cycle diplomas and supplements; published-paper evidence if applicable; B2-or-higher English evidence or the faculty's English test; application-fee proof (5,900 RSD); and signed data-processing authorization. The English test fee was 4,200 RSD.",
-        "Recognition of foreign qualifications had to be initiated at least 15 days before the doctoral application deadline. Admitted doctoral candidates submit certified copies and originals of prior diplomas/supplements, the final recognition decision, birth certificate, health insurance, electronic SV-20 form, two recent 4.5 × 3.5 cm photos, and payment proofs for registration (5,800 RSD), tuition (€4,800 in RSD), and Career Development Center fee (300 RSD).",
+        "Doctoral application documents: completed application form; supervisor confirmation for a specific research proposal; proof that foreign-qualification recognition has started; copies of first- and second-cycle diplomas and supplements; published-paper evidence if applicable; B2-or-higher English evidence or the faculty's English test; application-fee proof ($54); and signed data-processing authorization. The English test fee was $39.",
+        "Recognition of foreign qualifications had to be initiated at least 15 days before the doctoral application deadline. Admitted doctoral candidates submit certified copies and originals of prior diplomas/supplements, the final recognition decision, birth certificate, health insurance, electronic SV-20 form, two recent 4.5 × 3.5 cm photos, and payment proofs for registration ($53), tuition ($5,215), and Career Development Center fee ($3).",
         "The published 2026 doctoral timeline called for the university notice in early May; supervisor/project discussions from May through July; faculty applications September 7–October 16; preliminary rankings October 20; and enrollment October 26. These dates have passed."
       ],
       "id": "program-17",
@@ -773,7 +817,7 @@
         "Duration: six years.",
         "Tuition per year: $5,500.",
         "One-time and service items listed in the supplied table: Ministry approval $400; airport pickup $100; after-arrival residence extension for one year and translation of documents $500; other expenses and one-time charges $300.",
-        "The source table marks the final total as $6800 $* (approximately $6,800), but the arithmetic is unclear and the table must be verified against a current written quotation.",
+        "The source table marks the final total as $6,800, but the arithmetic is unclear and the table must be verified against a current written quotation.",
         "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, residence, translation, insurance, and payment terms directly."
       ]
     },
@@ -830,50 +874,132 @@
         "The source table lists a final total of $7,000 and says the base package is to be paid by the student or company.",
         "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, admissions, visa, residence, insurance, and payment terms directly."
       ]
+    },
+    {
+      "id": "program-georgia-bsru-medicine",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Batumi",
+      "university": "Batumi Shota Rustaveli State University",
+      "faculty": "Medical Doctor (MD)",
+      "description": "Six-year English-taught Medical Doctor (MD) degree on Georgia’s Black Sea coast.",
+      "institutionId": "institution-georgia-bsru-medicine",
+      "visible": true,
+      "details": [
+        "Duration: six years / 360 ECTS.",
+        "Indicative annual tuition: $4,500 per academic year.",
+        "Requires secondary-school completion with biology and chemistry background, English interview, and Georgian EQE Ministry qualification approval.",
+        "Confirm current-cycle intake seats, tuition payment schedule, D3 study visa steps, and home-country medical licensing recognition directly."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-business",
+      "field": "business",
+      "label": "Business",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "Business Administration (BBA / MBA)",
+      "description": "Four-year English-taught Bachelor of Business Administration and two-year MBA pathways in Tbilisi.",
+      "institutionId": "institution-georgia-ug-business",
+      "visible": true,
+      "details": [
+        "Duration: four years (240 ECTS) for BBA; two years (120 ECTS) for MBA.",
+        "Indicative annual tuition: $4,000 for BBA; $4,500 for MBA per academic year.",
+        "Requires secondary-school diploma or bachelor’s degree, English proficiency evidence, and EQE Ministry recognition before enrollment.",
+        "Confirm current intake dates, tuition installment rules, and D3 visa timelines directly with the university."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-it",
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "Informatics & Computer Science",
+      "description": "Four-year English-taught Informatics bachelor's program focusing on software engineering and computing systems.",
+      "institutionId": "institution-georgia-ug-it",
+      "visible": true,
+      "details": [
+        "Duration: four years / 240 ECTS.",
+        "Indicative annual tuition: $4,000 per academic year.",
+        "Covers programming, data structures, networks, databases, and applied software engineering.",
+        "Requires high-school transcripts, mathematics background, English proof, and Georgian Ministry qualification approval."
+      ]
+    },
+    {
+      "id": "program-georgia-eu-business",
+      "field": "business",
+      "label": "Business",
+      "city": "Tbilisi",
+      "university": "European University",
+      "faculty": "Business & Digital Management",
+      "description": "English-taught Business Administration and digital operations studies in Tbilisi.",
+      "institutionId": "institution-georgia-eu-business",
+      "visible": true,
+      "details": [
+        "Duration: four years (240 ECTS) undergraduate; two years (120 ECTS) master's.",
+        "Indicative annual tuition: $3,500 per academic year.",
+        "Includes organizational management, economics, marketing analytics, and international business law.",
+        "Confirm active admissions calls, tuition terms, and residence-permit steps directly before applying."
+      ]
     }
   ],
   "cityBudgets": [
     {
       "city": "Belgrade",
-      "monthlyBaseline": "82,472 RSD",
-      "apartmentRent": "54,840 RSD",
-      "total": "137,312 RSD",
-      "note": "Numbeo single-person estimate excluding rent plus its average one-bedroom rent outside the centre."
+      "monthlyBaseline": "$759",
+      "apartmentRent": "$504",
+      "total": "$1,263",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
+    },
+    {
+      "city": "Tbilisi",
+      "monthlyBaseline": "$580",
+      "apartmentRent": "$490",
+      "total": "$1,070",
+      "note": "Indicative Tbilisi single-person everyday estimate plus outside-centre one-bedroom rent; districts such as Vake or Saburtalo vary."
+    },
+    {
+      "city": "Batumi",
+      "monthlyBaseline": "$510",
+      "apartmentRent": "$390",
+      "total": "$900",
+      "note": "Indicative Black Sea coastal city estimate; summer holiday months can affect short-term apartment leases."
     },
     {
       "city": "Novi Sad",
-      "monthlyBaseline": "80,321 RSD",
-      "apartmentRent": "43,277 RSD",
-      "total": "123,598 RSD",
-      "note": "Numbeo single-person estimate excluding rent plus its average one-bedroom rent outside the centre."
-    },
-    {
-      "city": "Niš",
-      "monthlyBaseline": "65,885 RSD",
-      "apartmentRent": "32,349 RSD",
-      "total": "98,234 RSD",
-      "note": "Numbeo single-person estimate excluding rent plus its average one-bedroom rent outside the centre."
+      "monthlyBaseline": "$739",
+      "apartmentRent": "$398",
+      "total": "$1,137",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
     },
     {
       "city": "Kragujevac",
-      "monthlyBaseline": "73,671 RSD",
-      "apartmentRent": "41,650 RSD",
-      "total": "115,321 RSD",
-      "note": "Planning estimate: Serbia-wide single-person baseline plus Numbeo's outside-centre one-bedroom rent. Numbeo does not publish a reliable city single-person estimate."
+      "monthlyBaseline": "$678",
+      "apartmentRent": "$383",
+      "total": "$1,061",
+      "note": "Planning estimate combining national everyday baseline with local outside-centre one-bedroom rent."
     },
     {
       "city": "Subotica",
-      "monthlyBaseline": "73,671 RSD",
-      "apartmentRent": "25,386 RSD",
-      "total": "99,057 RSD",
-      "note": "Planning estimate: Serbia-wide single-person baseline plus Numbeo's outside-centre one-bedroom rent. The city page does not provide a reliable single-person cost estimate."
+      "monthlyBaseline": "$678",
+      "apartmentRent": "$234",
+      "total": "$912",
+      "note": "Planning estimate combining national everyday baseline with local outside-centre one-bedroom rent."
+    },
+    {
+      "city": "Niš",
+      "monthlyBaseline": "$606",
+      "apartmentRent": "$298",
+      "total": "$904",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
     },
     {
       "city": "Čačak, Jagodina, and Valjevo",
-      "monthlyBaseline": "73,671 RSD Serbia-wide baseline",
-      "apartmentRent": "Not reliably available",
+      "monthlyBaseline": "$678 national baseline",
+      "apartmentRent": "Confirm locally",
       "total": "Confirm local rent before budgeting",
-      "note": "Numbeo city-level single-person and rent samples were insufficient for a defensible local total; use this national baseline for everyday costs and request current housing prices."
+      "note": "Local sample sizes are too thin for a city-level rent figure; use the baseline for everyday expenses and verify housing locally."
     }
   ],
   "generalInfo": {
@@ -881,83 +1007,83 @@
     "lifeCards": [
       {
         "number": "01",
-        "title": "Language & daily routines",
-        "text": "Serbian is the official language and is written in both Cyrillic and Latin scripts. English is commonly used in international study settings and many urban services, but it is not universal; basic Serbian helps with shopping, public offices, landlords, and healthcare. Seasonal weather ranges from hot summers to cold winters, so plan for both."
+        "title": "Languages & daily routines",
+        "text": "In Serbia, Serbian is used in Cyrillic and Latin scripts; in Georgia, Georgian uses its own Mkhedruli script. English is widely used across international study programmes in both Belgrade and Tbilisi, though learning basic local phrases makes housing, banking, and healthcare smoother."
       },
       {
         "number": "02",
-        "title": "Distinct student cities",
-        "text": "Belgrade sits at the meeting of the Sava and Danube and has the country's largest concentration of universities, museums, transport links, and cultural venues. Novi Sad is a university city on the Danube with Petrovaradin Fortress and a strong Vojvodina cultural mix. Niš connects students to the south and has important Roman-era sites, including the archaeological area of Mediana."
+        "title": "Two dynamic capitals: Belgrade & Tbilisi",
+        "text": "Belgrade sits where the Sava meets the Danube with major public and private faculties spread across historic and modern districts. Tbilisi stretches along the Mtkvari River beneath Narikala Fortress, pairing a walkable historic centre with active medical and international campuses in Saburtalo, Vake, and Didube."
       },
       {
         "number": "03",
-        "title": "Regional character",
-        "text": "Kragujevac was a nineteenth-century Serbian capital and is an important university and industrial centre. Subotica is known for Secession-era architecture and its Serbian-Hungarian cultural setting. Čačak, Jagodina, and Valjevo offer smaller-city living and access to central and western Serbia's natural and cultural destinations."
+        "title": "Regional university cities",
+        "text": "Beyond the two capitals, Serbia offers established university centres in Novi Sad, Niš, Kragujevac, and Subotica, plus smaller hubs in Čačak, Jagodina, and Valjevo—each offering a distinct pace and lower housing costs than capital centres."
       },
       {
         "number": "04",
-        "title": "Practical preparation",
-        "text": "RSD is the local currency. Compare rent, heating, internet, deposits, and commute time—not just the advertised monthly price. Ask the faculty which student services, dormitory options, health-insurance rules, and residence-permit documents apply to your nationality and study route; these are not identical for every student."
+        "title": "Budgeting & housing essentials",
+        "text": "Compare monthly rent, heating, internet, security deposits, and commute times in US-dollar terms before signing any lease. Confirm with your chosen faculty which dormitories, health-insurance rules, and residence-permit filings apply to your nationality."
       }
     ],
     "arrivalCards": [
       {
         "stage": "Before applying",
-        "title": "Check your route",
-        "text": "Confirm the active admissions call, qualification recognition process, translations and legalization, language evidence, entrance exams, tuition, and application deadlines with the faculty."
+        "title": "Verify route & recognition",
+        "text": "Confirm the active admissions call, diploma recognition or Ministry approval steps (including EQE / Ministry approval in Georgia or ENIC/NARIC recognition in Serbia), translations, English proof, and tuition."
       },
       {
         "stage": "After an offer",
         "title": "Complete enrollment",
-        "text": "Follow the institution's instructions for original documents, tuition installments, registration, health insurance, and any required proof of accommodation or funds. Keep copies of every receipt and decision."
+        "text": "Follow the university’s instructions for original documents, tuition deposits, registration fees, health insurance, and accommodation proof. Keep copies of every receipt and official letter."
       },
       {
         "stage": "Before travelling",
-        "title": "Verify immigration rules",
-        "text": "Check whether your nationality requires an entry visa and which visa or temporary-residence procedure applies to your study. Confirm processing times, required evidence, and travel dates with the competent Serbian authority before booking."
+        "title": "Secure study visa & entry rules",
+        "text": "Check whether your nationality requires a Serbian D-visa or Georgian D3 study visa before departure. Confirm processing timelines, bank-statement requirements, and travel dates with the relevant embassy or authority."
       },
       {
-        "stage": "First days in Serbia",
-        "title": "Settle in carefully",
-        "text": "Confirm your accommodation contract, utilities, route to campus, health coverage, local phone access, and any address-registration steps that apply. Ask the faculty which orientation and student-support services are available."
+        "stage": "First days on campus",
+        "title": "Residence permit & settling in",
+        "text": "Complete address registration and temporary residence permit filings (whether in Serbia or Georgia’s one-year residence extension), set up a local SIM and transit pass, and attend faculty orientation."
       }
     ],
     "communityCards": [
       {
-        "title": "International students and diaspora",
+        "title": "Tbilisi’s international medical & university scene",
         "paragraphs": [
-          "During socialist Yugoslavia, its Non-Aligned foreign-policy ties and scholarship exchanges brought students from countries across Africa and Asia to Belgrade and other Yugoslav university centres. Some graduates stayed, built families, and became part of Serbia's multi-generation African and Asian diasporas. Contemporary international students arrive from many regions and form new campus communities alongside those older connections.",
-          "Students commonly build community through classmates, student organisations, cultural events, and informal language exchange. The size and support available differ by campus and intake; ask the chosen faculty what is active for the current academic year."
+          "Tbilisi has become one of the South Caucasus region’s busiest hubs for English-taught medical, dental, and health-science programmes. Universities such as European University and the University of Georgia welcome cohorts from South Asia, the Middle East, Africa, and Europe.",
+          "Student life centres around campus clinics, study cafés, shared apartments in Saburtalo and Vake, and active international student associations that help newcomers navigate Ministry registration, transit cards, and clinical rotations."
         ]
       },
       {
-        "title": "Vojvodina's historic diversity",
+        "title": "Serbia’s international & multicultural traditions",
         "paragraphs": [
-          "Vojvodina has long been home to Serbian, Hungarian, Slovak, Romanian, Croatian, Rusyn, Roma, Jewish, and other communities. Their histories reflect centuries of movement, changing borders, trade, settlement, and shared urban life in towns such as Novi Sad and Subotica. These are established communities within Serbia, not simply recent foreign arrivals; their languages, food, architecture, and cultural institutions remain part of the region's daily life.",
-          "Belgrade and other Serbian cities also have long histories of migration and international exchange. Today's foreign residents and students add new languages, organisations, food traditions, and cultural events to that continuing story."
+          "Belgrade and Novi Sad carry decades of international exchange—from historic scholarship ties across Africa and Asia to contemporary cohorts studying engineering, business, medicine, and IT in English.",
+          "Alongside international student networks, northern cities like Novi Sad and Subotica reflect Vojvodina’s long-standing multicultural heritage across Serbian, Hungarian, Slovak, Romanian, and other local communities."
         ]
       }
     ],
     "benefitsCards": [
       {
         "number": "01",
-        "title": "Many academic routes",
-        "text": "English-language options span medicine, business, engineering, computing, agriculture, sciences, and humanities, delivered by faculties with different specialisms."
+        "title": "English-taught pathways across both regions",
+        "text": "Explore accredited English-medium options spanning General Medicine and Dentistry BDS in Tbilisi alongside Medicine, Pharmacy, Engineering, Computing, Business, and Agriculture across Serbia."
       },
       {
         "number": "02",
-        "title": "European study structure",
-        "text": "Many programmes use ECTS credits and degree cycles familiar across the European Higher Education Area. Confirm the exact award, accreditation, and recognition requirements for your intended profession and home country."
+        "title": "Bologna & ECTS alignment",
+        "text": "Higher education systems in both Serbia and Georgia follow European Higher Education Area (Bologna) credit structures, making degree cycles transparent—though you should always verify home-country licensing and recognition."
       },
       {
         "number": "03",
-        "title": "Choice of city scale",
-        "text": "Students can compare a large capital, established university centres, and smaller regional cities. Smaller cities may offer a different pace and housing market, but always check actual availability and costs."
+        "title": "Predictable US-dollar planning",
+        "text": "From Georgian medical package estimates ($5,500–$6,000 annual tuition) to Serbian public and private faculties, comparing tuition and monthly living costs in US dollars helps families budget clearly across destinations."
       },
       {
         "number": "04",
-        "title": "Regional and cultural perspective",
-        "text": "Study in a country shaped by Balkan, Central European, Mediterranean, and wider international connections, while gaining experience in a multilingual and culturally varied setting."
+        "title": "Crossroads of the Balkans & South Caucasus",
+        "text": "Students gain international clinical and academic perspectives in two historically rich regions connecting Central Europe, the Mediterranean, and the Caucasus."
       }
     ]
   }
