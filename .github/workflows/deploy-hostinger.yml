@@ -1,0 +1,84 @@
+name: Build and deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Upload to Hostinger after a successful build
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Verify deployment inputs
+        run: |
+          test -f dist/index.html || { echo "::error::Vite output is missing dist/index.html"; exit 1; }
+          test -f dist/.htaccess || { echo "::error::Vite output is missing dist/.htaccess"; exit 1; }
+          test -f api/index.php || { echo "::error::PHP API entry point is missing api/index.php"; exit 1; }
+
+      - name: Stage frontend and PHP API
+        run: |
+          mkdir -p deploy/api
+          cp -a dist/. deploy/
+          cp -a api/. deploy/api/
+
+      - name: Check FTP secrets
+        id: ftp
+        if: ${{ github.event_name == 'push' || inputs.deploy }}
+        env:
+          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          DEPLOY_REQUESTED: ${{ inputs.deploy }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ "$DEPLOY_REQUESTED" = "true" ]; then
+            echo "::error::Set HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME, and HOSTINGER_FTP_PASSWORD in repository Actions secrets."
+            exit 1
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FTP secrets are incomplete; the build passed but deployment was skipped."
+          fi
+
+      - name: Deploy to Hostinger
+        if: ${{ steps.ftp.outputs.ready == 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@fe9c9aad1198372d80a77c8dace63cbe48b69eac # v4.3.6
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: public_html/
+          local-dir: ./deploy/
+          dangerous-clean-slate: false
