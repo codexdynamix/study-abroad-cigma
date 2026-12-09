@@ -1,12 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Printer, RotateCcw } from "lucide-react";
 import {
-  countryArrivalGuides,
   getCountry,
-  programs,
-  readinessItems,
-  steps,
-} from "@/lib/directory";
+  getDefaultCmsContent,
+  type CmsProgram,
+  type LivingConditionsContent,
+} from "@/lib/cms-types";
 
 const intakes = [
   { id: "next", label: "Next available intake — dates to confirm" },
@@ -17,11 +16,28 @@ const READINESS_STORAGE_KEY = "cigma_readiness_v1";
 
 export function Readiness({
   selectedProgramId = "",
+  programsList,
+  stepsList,
+  readinessItemsList,
+  arrivalGuides,
   onProgramChange,
 }: {
   selectedProgramId?: string;
+  programsList?: CmsProgram[];
+  stepsList?: LivingConditionsContent["steps"];
+  readinessItemsList?: LivingConditionsContent["readinessItems"];
+  arrivalGuides?: LivingConditionsContent["arrivalGuides"];
   onProgramChange?: (id: string) => void;
 }) {
+  const defaults = useMemo(() => getDefaultCmsContent(), []);
+  const programs = useMemo(
+    () => (programsList ?? defaults.programs).filter((p) => p.visible !== false),
+    [programsList, defaults.programs],
+  );
+  const steps = stepsList ?? defaults.livingConditions.steps;
+  const readinessItems = readinessItemsList ?? defaults.livingConditions.readinessItems;
+  const countryArrivalGuides = arrivalGuides ?? defaults.livingConditions.arrivalGuides;
+
   const [programId, setProgramId] = useState(selectedProgramId);
   const [intake, setIntake] = useState("");
   const [checked, setChecked] = useState<string[]>([]);
@@ -62,7 +78,7 @@ export function Readiness({
     } catch {
       // Ignore storage errors
     }
-  }, []);
+  }, [programs, readinessItems]);
 
   useEffect(() => {
     if (selectedProgramId) {
@@ -72,7 +88,7 @@ export function Readiness({
         setGuideCountry(getCountry(match) === "Georgia" ? "georgia" : "serbia");
       }
     }
-  }, [selectedProgramId]);
+  }, [selectedProgramId, programs]);
 
   useEffect(() => {
     try {

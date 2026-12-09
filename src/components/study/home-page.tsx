@@ -1,20 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import { logVisitorEvent } from "@/lib/client-tracker";
 import {
-  cityBudgets,
-  destinationPlaces,
   formatPricesAsUsd,
-  general,
-  georgiaCampusImg,
   getAnnualTuitionNumeric,
   getCityCountry,
   getCountry,
-  places,
-  programs,
+  getDefaultCmsContent,
   rsdAmount,
-  site,
-  tbilisiRiverImg,
-} from "@/lib/directory";
+  type SiteContentPayload,
+} from "@/lib/cms-types";
 import { Inquiry } from "@/components/study/inquiry";
 import { Programs } from "@/components/study/programs";
 import { Readiness } from "@/components/study/readiness";
@@ -27,13 +23,31 @@ const nav = [
   { href: "#contact-cigma", label: "Contact" },
 ];
 
-const maxBudget = Math.max(
-  ...cityBudgets.map((budget) => rsdAmount(budget.total) ?? 0),
-);
-
 const usdFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
-export function HomePage() {
+export function HomePage({ content: incomingContent }: { content?: SiteContentPayload }) {
+  const content = useMemo(() => incomingContent ?? getDefaultCmsContent(), [incomingContent]);
+  const site = content.siteInfo;
+  const programs = useMemo(
+    () => content.programs.filter((p) => p.visible !== false),
+    [content.programs],
+  );
+  const cityBudgets = content.cityBudgets;
+  const places = useMemo(() => {
+    const heroOnes = content.places.filter((p) => p.showInHero !== false);
+    return heroOnes.length > 0 ? heroOnes : content.places;
+  }, [content.places]);
+  const destinationPlaces = useMemo(() => {
+    const expOnes = content.places.filter((p) => p.showInExplorer !== false);
+    return expOnes.length > 0 ? expOnes : content.places;
+  }, [content.places]);
+  const general = content.livingConditions;
+  const maxBudget = useMemo(
+    () => Math.max(1, ...cityBudgets.map((budget) => rsdAmount(budget.total) ?? 0)),
+    [cityBudgets],
+  );
+
+  const trackedVisitRef = useRef(false);
   const [frame, setFrame] = useState(0);
   const [paused, setPaused] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -51,14 +65,16 @@ export function HomePage() {
   const [guideSection, setGuideSection] = useState<"life" | "why" | "communities" | "agency">("life");
   const [plannedProgramId, setPlannedProgramId] = useState("");
 
-  const slide = places[frame];
-  const story = destinationPlaces[place] ?? destinationPlaces[0];
-  const activeCityBudget = cityBudgets.find((b) => b.city === story.name);
+  const slide = places[frame % Math.max(1, places.length)] ?? places[0];
+  const story = destinationPlaces[place % Math.max(1, destinationPlaces.length)] ?? destinationPlaces[0];
+  const activeCityBudget = cityBudgets.find((b) => b.city === story?.name);
 
   const visibleBudgets = useMemo(() => {
     if (budgetCountry === "all") return cityBudgets;
-    return cityBudgets.filter((budget) => getCityCountry(budget.city) === budgetCountry);
-  }, [budgetCountry]);
+    return cityBudgets.filter(
+      (budget) => (budget.country || getCityCountry(budget.city)) === budgetCountry,
+    );
+  }, [budgetCountry, cityBudgets]);
 
   const calcProgram = programs.find((p) => p.id === calcProgramId) ?? programs[0];
   const calcCountry = calcProgram ? getCountry(calcProgram) : "Serbia";
@@ -81,6 +97,13 @@ export function HomePage() {
   const yearlyLivingTotal = (baseLivingMonthly + monthlyHousingCost) * stayMonths;
   const arrivalBufferAmount = includeArrivalBuffer ? (calcCountry === "Georgia" ? 1400 : 350) : 0;
   const estimatedYearOneTotal = (calcTuition ?? 0) + yearlyLivingTotal + arrivalBufferAmount;
+
+  useEffect(() => {
+    if (!trackedVisitRef.current) {
+      trackedVisitRef.current = true;
+      logVisitorEvent("page_view", site.siteTitle || "Study Abroad Home");
+    }
+  }, [site.siteTitle]);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -111,14 +134,14 @@ export function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || places.length === 0) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const timer = window.setInterval(() => {
       setFrame((current) => (current + 1) % places.length);
     }, 6200);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, places.length]);
 
   return (
     <>
@@ -129,9 +152,9 @@ export function HomePage() {
         <div className="wrap header-inner">
           <a className="brand" href="#top" aria-label="Study Abroad home">
             <span className="mark" aria-hidden="true">
-              S
+              {(site.brandName || "S").slice(0, 1).toUpperCase()}
             </span>
-            <span className="brand-name">Study Abroad</span>
+            <span className="brand-name">{site.brandName || "Study Abroad"}</span>
           </a>
           <nav className="desk-nav" aria-label="Main navigation">
             {nav.map((item) => (
@@ -280,10 +303,17 @@ export function HomePage() {
         </div>
 
         <Programs
+          programsList={content.programs}
+          institutionsList={content.institutions}
+          catalogAdditionsList={content.livingConditions.catalogAdditions}
           onPlanProgram={(id) => setPlannedProgramId(id)}
           onEstimateProgram={(id) => {
             setCalcProgramId(id);
             setCityTab("calculator");
+            const p = programs.find((item) => item.id === id);
+            if (p) {
+              logVisitorEvent("calculator_use", `${p.faculty} (${p.city})`, getCountry(p));
+            }
           }}
         />
 
@@ -325,7 +355,16 @@ export function HomePage() {
                     role="tab"
                     aria-selected={cityTab === "calculator"}
                     className={cityTab === "calculator" ? "seg-tab is-on" : "seg-tab"}
-                    onClick={() => setCityTab("calculator")}
+                    onClick={() => {
+                      setCityTab("calculator");
+                      if (calcProgram) {
+                        logVisitorEvent(
+                          "calculator_use",
+                          `${calcProgram.faculty} (${calcProgram.city})`,
+                          calcCountry,
+                        );
+                      }
+                    }}
                   >
                     Year-1 Cost Calculator
                   </button>
@@ -452,7 +491,7 @@ export function HomePage() {
                               <strong>{budget.city}</strong>
                               <span className="table-sub">{budget.note}</span>
                             </th>
-                            <td>{getCityCountry(budget.city)}</td>
+                            <td>{budget.country || getCityCountry(budget.city)}</td>
                             <td>{formatPricesAsUsd(budget.monthlyBaseline)}</td>
                             <td>{formatPricesAsUsd(budget.apartmentRent)}</td>
                             <td className="cost-strong">{formatPricesAsUsd(budget.total)}</td>
@@ -572,6 +611,10 @@ export function HomePage() {
 
         <Readiness
           selectedProgramId={plannedProgramId}
+          programsList={content.programs}
+          stepsList={content.livingConditions.steps}
+          readinessItemsList={content.livingConditions.readinessItems}
+          arrivalGuides={content.livingConditions.arrivalGuides}
           onProgramChange={(id) => setPlannedProgramId(id)}
         />
 
@@ -636,14 +679,14 @@ export function HomePage() {
                 <figure className="life-figure">
                   <div className="life-img-wrap">
                     <img
-                      src={georgiaCampusImg}
-                      alt="International students walking across a sunlit university campus in Tbilisi, Georgia"
+                      src={content.mediaSlots.lifeSectionImage}
+                      alt={content.mediaSlots.lifeSectionAlt}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
                   </div>
                   <figcaption>
-                    International student life in Tbilisi, Georgia
+                    {content.mediaSlots.lifeSectionCaption}
                   </figcaption>
                 </figure>
                 <div className="editorial-list-panel">
@@ -698,22 +741,12 @@ export function HomePage() {
               <div className="editorial-panel">
                 <p className="aside panel-intro">{site.agencyOverview}</p>
                 <div className="agency-status-bar" aria-label="Cigma publication and verification status">
-                  <div className="agency-status-cell">
-                    <span>Direct contacts</span>
-                    <strong>Pending · Added prior to launch</strong>
-                  </div>
-                  <div className="agency-status-cell">
-                    <span>Fee &amp; refund terms</span>
-                    <strong>Pending publication · Confirm in writing</strong>
-                  </div>
-                  <div className="agency-status-cell">
-                    <span>2027/28 tuition &amp; intake</span>
-                    <strong>Verify via official university portal</strong>
-                  </div>
-                  <div className="agency-status-cell">
-                    <span>Guidance inquiry queue</span>
-                    <strong>Active · Reference ID issued</strong>
-                  </div>
+                  {content.contactChannels.statusItems.map((item) => (
+                    <div key={item.label} className="agency-status-cell">
+                      <span>{item.label}</span>
+                      <strong>{item.value}</strong>
+                    </div>
+                  ))}
                 </div>
                 <div className="editorial-grid-2">
                   <article className="editorial-cell">
@@ -742,12 +775,16 @@ export function HomePage() {
           </div>
         </section>
 
-        <Inquiry selectedProgramId={plannedProgramId} />
+        <Inquiry
+          selectedProgramId={plannedProgramId}
+          programsList={content.programs}
+          contactChannels={content.contactChannels}
+        />
 
         <section className="closer">
           <img
-            src={tbilisiRiverImg}
-            alt="Tbilisi skyline along the Mtkvari River and Bridge of Peace in golden light, Georgia"
+            src={content.mediaSlots.closerImage}
+            alt={content.mediaSlots.closerAlt}
             loading="lazy"
             referrerPolicy="no-referrer"
           />
@@ -772,17 +809,22 @@ export function HomePage() {
         <div className="wrap footer-top">
           <a className="brand" href="#top">
             <span className="mark" aria-hidden="true">
-              S
+              {(site.brandName || "S").slice(0, 1).toUpperCase()}
             </span>
             <span>
-              <strong className="brand-name">Study Abroad</strong>
-              <small>Cigma Educational Consultants</small>
+              <strong className="brand-name">{site.brandName || "Study Abroad"}</strong>
+              <small>{site.agencyName}</small>
             </span>
           </a>
           <p>{site.footerTagline}</p>
-          <a className="footer-top-link" href="#top">
-            Back to top
-          </a>
+          <div className="footer-links">
+            <Link className="footer-top-link" to="/admin">
+              Backoffice
+            </Link>
+            <a className="footer-top-link" href="#top">
+              Back to top
+            </a>
+          </div>
         </div>
         <div className="wrap credits">
           <p>Photographs, in order of appearance</p>

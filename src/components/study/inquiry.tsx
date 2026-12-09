@@ -1,11 +1,33 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
-import { getCountry, programs } from "@/lib/directory";
+import { logVisitorEvent } from "@/lib/client-tracker";
+import {
+  getCountry,
+  getDefaultCmsContent,
+  type CmsProgram,
+  type ContactChannels,
+} from "@/lib/cms-types";
 import { submitInquiry, type InquiryReceipt } from "@/lib/inquiries";
 
 const RECEIPT_STORAGE_KEY = "cigma_inquiry_receipt_v1";
 
-export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string }) {
+export function Inquiry({
+  selectedProgramId = "",
+  programsList,
+  contactChannels,
+}: {
+  selectedProgramId?: string;
+  programsList?: CmsProgram[];
+  contactChannels?: ContactChannels;
+}) {
+  const fallback = getDefaultCmsContent();
+  const visiblePrograms = (programsList ?? fallback.programs).filter(
+    (item) => item.visible !== false,
+  );
+  const channels = contactChannels ?? fallback.contactChannels;
+
+  const [leadName, setLeadName] = useState("");
+  const [countryOfOrigin, setCountryOfOrigin] = useState("");
   const [destination, setDestination] = useState<"Serbia" | "Georgia" | "Both">("Both");
   const [programId, setProgramId] = useState(selectedProgramId);
   const [intakePlan, setIntakePlan] = useState("2027/28 academic year");
@@ -34,14 +56,14 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
   useEffect(() => {
     if (selectedProgramId) {
       setProgramId(selectedProgramId);
-      const found = programs.find((item) => item.id === selectedProgramId);
+      const found = visiblePrograms.find((item) => item.id === selectedProgramId);
       if (found) {
         setDestination(getCountry(found));
       }
     }
-  }, [selectedProgramId]);
+  }, [selectedProgramId, visiblePrograms]);
 
-  const selectedProgram = programs.find((item) => item.id === programId);
+  const selectedProgram = visiblePrograms.find((item) => item.id === programId);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -53,13 +75,16 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
 
     setSubmitting(true);
     try {
+      const programTitle = selectedProgram
+        ? `${selectedProgram.faculty} — ${selectedProgram.university} (${selectedProgram.city})`
+        : "";
       const result = await submitInquiry({
         data: {
+          leadName,
+          countryOfOrigin,
           destination,
           programId,
-          programTitle: selectedProgram
-            ? `${selectedProgram.faculty} — ${selectedProgram.university} (${selectedProgram.city})`
-            : "",
+          programTitle,
           intakePlan,
           preferredChannel,
           contactHandle,
@@ -68,6 +93,11 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
       });
       setReceipt(result);
       setQuestions("");
+      logVisitorEvent(
+        "inquiry_submit",
+        programTitle || `General (${destination})`,
+        destination,
+      );
       try {
         window.localStorage.setItem(RECEIPT_STORAGE_KEY, JSON.stringify(result));
       } catch {
@@ -88,12 +118,15 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
     if (!receipt || typeof window === "undefined") return;
     const summary = [
       `Cigma Study Abroad Inquiry Reference: ${receipt.referenceCode}`,
+      receipt.leadName ? `Applicant: ${receipt.leadName}` : "",
       `Destination: ${receipt.destination}`,
       `Program: ${receipt.programTitle}`,
       `Intake plan: ${receipt.intakePlan}`,
       `Preferred follow-up: ${receipt.preferredChannel}`,
       `Submitted: ${new Date(receipt.submittedAt).toLocaleString()}`,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
     window.navigator.clipboard?.writeText(summary).catch(() => {});
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2400);
@@ -111,7 +144,7 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
             </h2>
           </div>
           <p className="aside">
-            Log your destination, program questions, and preferred follow-up method to receive a saved reference ID while official direct contact channels are being finalized.
+            Log your destination, program questions, and preferred follow-up method to receive a saved reference ID and connect with Cigma advisors.
           </p>
         </div>
 
@@ -122,9 +155,15 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
                 <p className="eyebrow">Inquiry recorded</p>
                 <h3>Reference {receipt.referenceCode}</h3>
                 <p className="aside">
-                  Your study guidance request has been saved. Keep this reference code handy when official email and phone channels open.
+                  Your study guidance request has been saved. Keep this reference code handy when speaking with an advisor.
                 </p>
                 <dl className="budget-rows">
+                  {receipt.leadName ? (
+                    <div className="budget-row">
+                      <dt>Applicant</dt>
+                      <dd>{receipt.leadName}</dd>
+                    </div>
+                  ) : null}
                   <div className="budget-row">
                     <dt>Destination</dt>
                     <dd>{receipt.destination}</dd>
@@ -167,6 +206,29 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
               <form className="inquiry-form" onSubmit={handleSubmit}>
                 <div className="ready-selects">
                   <label className="filter">
+                    <span>Your name (optional)</span>
+                    <input
+                      type="text"
+                      className="text-input"
+                      value={leadName}
+                      onChange={(event) => setLeadName(event.target.value)}
+                      placeholder="Full name"
+                    />
+                  </label>
+                  <label className="filter">
+                    <span>Nationality / current city (optional)</span>
+                    <input
+                      type="text"
+                      className="text-input"
+                      value={countryOfOrigin}
+                      onChange={(event) => setCountryOfOrigin(event.target.value)}
+                      placeholder="e.g., Lagos, Mumbai, Cairo"
+                    />
+                  </label>
+                </div>
+
+                <div className="ready-selects">
+                  <label className="filter">
                     <span>Target destination</span>
                     <select
                       value={destination}
@@ -199,12 +261,12 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
                     onChange={(event) => {
                       const next = event.target.value;
                       setProgramId(next);
-                      const found = programs.find((item) => item.id === next);
+                      const found = visiblePrograms.find((item) => item.id === next);
                       if (found) setDestination(getCountry(found));
                     }}
                   >
                     <option value="">General question / undecided</option>
-                    {programs.map((item) => (
+                    {visiblePrograms.map((item) => (
                       <option key={item.id} value={item.id}>
                         {item.faculty} — {item.city}, {getCountry(item)}
                       </option>
@@ -233,7 +295,7 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
                       className="text-input"
                       value={contactHandle}
                       onChange={(event) => setContactHandle(event.target.value)}
-                      placeholder="Optional — or share later with reference ID"
+                      placeholder="Email address or WhatsApp number"
                     />
                   </label>
                 </div>
@@ -272,10 +334,12 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
           <aside className="contact-channels">
             <div>
               <p className="eyebrow">Cigma direct channels</p>
-              <h3>Contact details arriving soon</h3>
-              <p className="aside">
-                Direct advisor phone numbers, office hours, and official agency email addresses will be published here once finalized.
-              </p>
+              <h3>
+                {channels.advisoryEmail || channels.phoneWhatsapp || channels.officeAddress
+                  ? "Direct consultation channels"
+                  : "Contact details arriving soon"}
+              </h3>
+              <p className="aside">{channels.jurisdictionNote}</p>
             </div>
 
             <div className="channel-list">
@@ -283,28 +347,47 @@ export function Inquiry({ selectedProgramId = "" }: { selectedProgramId?: string
                 <Mail aria-hidden="true" />
                 <div>
                   <strong>Advisory email</strong>
-                  <span>Pending publication · Use inquiry queue meanwhile</span>
+                  {channels.advisoryEmail ? (
+                    <span>
+                      <a href={`mailto:${channels.advisoryEmail}`}>{channels.advisoryEmail}</a>
+                      {channels.emailNote ? ` · ${channels.emailNote}` : ""}
+                    </span>
+                  ) : (
+                    <span>{channels.emailNote}</span>
+                  )}
                 </div>
               </div>
               <div className="channel-row">
                 <Phone aria-hidden="true" />
                 <div>
                   <strong>Phone &amp; WhatsApp</strong>
-                  <span>Pending publication · Will be added prior to launch</span>
+                  {channels.phoneWhatsapp ? (
+                    <span>
+                      {channels.phoneWhatsapp}
+                      {channels.phoneNote ? ` · ${channels.phoneNote}` : ""}
+                    </span>
+                  ) : (
+                    <span>{channels.phoneNote}</span>
+                  )}
                 </div>
               </div>
               <div className="channel-row">
                 <MapPin aria-hidden="true" />
                 <div>
-                  <strong>Registered office &amp; jurisdiction</strong>
-                  <span>Details to be published before accepting documents or fees</span>
+                  <strong>Registered office &amp; hours</strong>
+                  {channels.officeAddress ? (
+                    <span>
+                      {channels.officeAddress}
+                      {channels.officeHours ? ` · ${channels.officeHours}` : ""}
+                    </span>
+                  ) : (
+                    <span>{channels.officeHours}</span>
+                  )}
                 </div>
               </div>
             </div>
 
-            <div className="channel-notice">
-              <strong>Before paying any fee:</strong> Always verify current tuition directly on the university’s official website and obtain a signed written agency agreement stating scope, currency, and refund rules.
-            </div>
+            <div className="channel-notice">{channels.verificationNotice}</div>
           </aside>
         </div>
       </div>

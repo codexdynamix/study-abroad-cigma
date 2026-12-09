@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Calculator, Check, ChevronLeft, ChevronRight, ExternalLink, LayoutList, Link2, Plus, RotateCcw, Search, Table2, X } from "lucide-react";
+import { logVisitorEvent } from "@/lib/client-tracker";
 import {
-  catalogAdditions,
-  cities,
   fields,
+  type Program,
+} from "@/lib/directory";
+import {
   formatPricesAsUsd,
   getAnnualTuitionNumeric,
   getCompactTuition,
   getCountry,
+  getDefaultCmsContent,
   getDurationText,
   getOfficialUniversityUrl,
   getProgramLevels,
@@ -15,12 +18,12 @@ import {
   getTuitionDetails,
   hasHistoricalIntake,
   hasPublishedTuition,
-  institutionFor,
   matchesDegree,
   matchesDuration,
-  programs,
-  type Program,
-} from "@/lib/directory";
+  sanitizeSafeUrl,
+  type CmsInstitution,
+  type CmsProgram,
+} from "@/lib/cms-types";
 
 const PAGE_SIZE = 6;
 
@@ -68,12 +71,33 @@ const sorts = [
 const COMPARE_STORAGE_KEY = "cigma_compare_v1";
 
 export function Programs({
+  programsList,
+  institutionsList,
+  catalogAdditionsList,
   onPlanProgram,
   onEstimateProgram,
 }: {
+  programsList?: CmsProgram[];
+  institutionsList?: CmsInstitution[];
+  catalogAdditionsList?: { title: string; items: string[] }[];
   onPlanProgram?: (programId: string) => void;
   onEstimateProgram?: (programId: string) => void;
 }) {
+  const defaults = useMemo(() => getDefaultCmsContent(), []);
+  const programs = useMemo(
+    () => (programsList ?? defaults.programs).filter((p) => p.visible !== false),
+    [programsList, defaults.programs],
+  );
+  const institutions = useMemo(
+    () => (institutionsList ?? defaults.institutions).filter((inst) => inst.visible !== false),
+    [institutionsList, defaults.institutions],
+  );
+  const catalogAdditions = catalogAdditionsList ?? defaults.livingConditions.catalogAdditions;
+  const allCities = useMemo(
+    () => [...new Set(programs.map((program) => program.city))].sort((a, b) => a.localeCompare(b)),
+    [programs],
+  );
+
   const searchRef = useRef<HTMLInputElement>(null);
   const inspectorRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
@@ -115,7 +139,7 @@ export function Programs({
       const urlCompare = params.get("compare");
       if (urlCountry === "Serbia" || urlCountry === "Georgia") setCountry(urlCountry);
       if (urlField && fields.some((f) => f.id === urlField)) setField(urlField);
-      if (urlCity && cities.includes(urlCity)) setCity(urlCity);
+      if (urlCity && allCities.includes(urlCity)) setCity(urlCity);
       if (urlProgram && programs.some((p) => p.id === urlProgram)) setActiveId(urlProgram);
       if (urlCompare) {
         const ids = urlCompare
@@ -130,7 +154,7 @@ export function Programs({
     } catch {
       // Ignore storage or URL parsing issues in restricted contexts
     }
-  }, []);
+  }, [allCities, programs]);
 
   useEffect(() => {
     try {
@@ -158,7 +182,7 @@ export function Programs({
         ? programs
         : programs.filter((program) => getCountry(program) === country);
     return [...new Set(scoped.map((program) => program.city))].sort((a, b) => a.localeCompare(b));
-  }, [country]);
+  }, [country, programs]);
 
   function handleCountryChange(nextCountry: string) {
     setCountry(nextCountry);
@@ -203,7 +227,7 @@ export function Programs({
       if (priceB === null) return -1;
       return sortBy === "tuition-asc" ? priceA - priceB : priceB - priceA;
     });
-  }, [query, country, field, degree, city, duration, tuition, intake, sortBy]);
+  }, [programs, query, country, field, degree, city, duration, tuition, intake, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -212,9 +236,19 @@ export function Programs({
 
   const activeProgram =
     matches.find((item) => item.id === activeId) ?? matches[0] ?? null;
-  const activeProfile = activeProgram ? institutionFor(activeProgram) : undefined;
+  const activeProfile = activeProgram
+    ? institutions.find(
+        (inst) =>
+          inst.id === activeProgram.institutionId ||
+          (inst.faculty === activeProgram.faculty && inst.city === activeProgram.city),
+      )
+    : undefined;
   const activeOfficialUrl = activeProgram
-    ? getOfficialUniversityUrl(activeProgram.university)
+    ? sanitizeSafeUrl(
+        activeProgram.officialUrl ||
+          activeProfile?.officialUrl ||
+          getOfficialUniversityUrl(activeProgram.university),
+      ) || undefined
     : undefined;
 
   const hasActiveFilters =
@@ -265,7 +299,7 @@ export function Programs({
     .map((id) => programs.find((program) => program.id === id))
     .filter((program): program is Program => Boolean(program));
 
-  function toggle(program: Program) {
+  function toggle(program: CmsProgram) {
     setCompare((current) => {
       if (current.includes(program.id)) {
         const next = current.filter((id) => id !== program.id);
@@ -278,12 +312,21 @@ export function Programs({
       }
       const next = [...current, program.id];
       setNote(`${next.length} of 3 comparison places used.`);
+      logVisitorEvent("compare_add", `${program.faculty} (${program.city})`, getCountry(program));
       return next;
     });
   }
 
   function inspectProgram(programId: string) {
     setActiveId(programId);
+    const inspected = programs.find((p) => p.id === programId);
+    if (inspected) {
+      logVisitorEvent(
+        "program_inspect",
+        `${inspected.faculty} — ${inspected.university} (${inspected.city})`,
+        getCountry(inspected),
+      );
+    }
     if (viewMode === "table") {
       setViewMode("split");
     }
@@ -439,7 +482,7 @@ export function Programs({
                           onClick={() => inspectProgram(program.id)}
                         >
                           <span className="program-row-meta">
-                            {program.label} · {program.city}, {getCountry(program)} · {getRecordVerificationLabel(program)}
+                            {program.label} · {program.city}, {getCountry(program)} · {program.verificationLabel || getRecordVerificationLabel(program)}
                           </span>
                           <strong className="program-row-title">{program.faculty}</strong>
                           <span className="program-row-uni">{program.university}</span>
@@ -509,7 +552,7 @@ export function Programs({
                         {activeProgram.city}, {getCountry(activeProgram)}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{getRecordVerificationLabel(activeProgram)}</span>
+                      <span>{activeProgram.verificationLabel || getRecordVerificationLabel(activeProgram)}</span>
                     </p>
                     <h3>{activeProgram.faculty}</h3>
                     <p className="uni">{activeProgram.university}</p>
@@ -615,6 +658,13 @@ export function Programs({
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-line"
+                      onClick={() =>
+                        logVisitorEvent(
+                          "outbound_uni_click",
+                          `${activeProgram.university} (${activeProgram.city})`,
+                          getCountry(activeProgram),
+                        )
+                      }
                     >
                       Official university site
                       <ExternalLink aria-hidden="true" />
@@ -745,12 +795,12 @@ export function Programs({
                       ["University", (program: Program) => program.university],
                       ["Study options", (program: Program) => program.description],
                       ["Degree levels", (program: Program) => getProgramLevels(program).join(", ")],
-                      ["Duration / ECTS", (program: Program) => getDurationText(program)],
-                      ["Tuition", (program: Program) => getTuitionDetails(program)],
-                      ["Record status", (program: Program) => getRecordVerificationLabel(program)],
+                      ["Duration / ECTS", (program: CmsProgram) => getDurationText(program)],
+                      ["Tuition", (program: CmsProgram) => getTuitionDetails(program)],
+                      ["Record status", (program: CmsProgram) => program.verificationLabel || getRecordVerificationLabel(program)],
                       [
                         "Intake",
-                        (program: Program) =>
+                        (program: CmsProgram) =>
                           hasHistoricalIntake(program)
                             ? "Includes 2026/27 information; historical dates may have passed. Confirm next intake."
                             : "No 2026/27 intake details identified; confirm the next call.",

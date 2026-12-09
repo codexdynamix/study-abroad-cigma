@@ -2,19 +2,26 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 export const inquiryInputSchema = z.object({
+  leadName: z.string().trim().max(120).optional().default(""),
+  countryOfOrigin: z.string().trim().max(120).optional().default(""),
   destination: z.enum(["Serbia", "Georgia", "Both"]),
   programId: z.string().max(120).optional().default(""),
   programTitle: z.string().max(240).optional().default(""),
   intakePlan: z.string().min(2).max(80),
   preferredChannel: z.enum(["email", "whatsapp", "phone"]),
   contactHandle: z.string().max(160).optional().default(""),
-  questions: z.string().trim().min(10, "Please share a short question or study goal (at least 10 characters).").max(2000),
+  questions: z
+    .string()
+    .trim()
+    .min(10, "Please share a short question or study goal (at least 10 characters).")
+    .max(2000),
 });
 
 export type InquiryInput = z.infer<typeof inquiryInputSchema>;
 
 export type InquiryReceipt = {
   referenceCode: string;
+  leadName: string;
   destination: string;
   programTitle: string;
   intakePlan: string;
@@ -37,22 +44,30 @@ export const submitInquiry = createServerFn({ method: "POST" })
     const rows = await sql<{ created_at: string | Date }>`
       insert into inquiries (
         reference_code,
+        lead_name,
+        country_of_origin,
         destination,
         program_id,
         program_title,
         intake_plan,
         preferred_channel,
         contact_handle,
-        questions
+        questions,
+        status,
+        priority
       ) values (
         ${referenceCode},
+        ${data.leadName.trim()},
+        ${data.countryOfOrigin.trim()},
         ${data.destination},
         ${data.programId},
         ${data.programTitle},
         ${data.intakePlan},
         ${data.preferredChannel},
         ${data.contactHandle.trim()},
-        ${data.questions.trim()}
+        ${data.questions.trim()},
+        'new',
+        'normal'
       )
       returning created_at
     `;
@@ -63,6 +78,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
 
     return {
       referenceCode,
+      leadName: data.leadName.trim(),
       destination: data.destination,
       programTitle: data.programTitle || "General guidance inquiry",
       intakePlan: data.intakePlan,
