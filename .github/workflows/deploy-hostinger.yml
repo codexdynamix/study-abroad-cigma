@@ -51,34 +51,36 @@ jobs:
           cp -a dist/. deploy/
           cp -a api/. deploy/api/
 
-      - name: Check FTP secrets
-        id: ftp
+      - name: Check SSH deployment secrets
+        id: ssh
         if: ${{ github.event_name == 'push' || inputs.deploy }}
         env:
-          FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          SSH_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          SSH_USERNAME: ${{ secrets.HOSTINGER_SSH_USERNAME }}
+          SSH_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           DEPLOY_REQUESTED: ${{ inputs.deploy }}
         run: |
-          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+          if [ -n "$SSH_SERVER" ] && [ -n "$SSH_USERNAME" ] && [ -n "$SSH_PASSWORD" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           elif [ "$DEPLOY_REQUESTED" = "true" ]; then
-            echo "::error::Set HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME, and HOSTINGER_FTP_PASSWORD in repository Actions secrets."
+            echo "::error::Set HOSTINGER_FTP_SERVER, HOSTINGER_SSH_USERNAME, and HOSTINGER_FTP_PASSWORD in repository Actions secrets."
             exit 1
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::FTP secrets are incomplete; the build passed but deployment was skipped."
+            echo "::warning::SSH deployment secrets are incomplete; the build passed but deployment was skipped."
           fi
 
-      - name: Deploy to Hostinger
-        if: ${{ steps.ftp.outputs.ready == 'true' }}
-        uses: SamKirkland/FTP-Deploy-Action@fe9c9aad1198372d80a77c8dace63cbe48b69eac # v4.3.6
+      - name: Deploy to Hostinger over SFTP
+        if: ${{ steps.ssh.outputs.ready == 'true' }}
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          host: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: public_html/
-          local-dir: ./deploy/
-          dangerous-clean-slate: false
+          port: 65002
+          fingerprint: SHA256:2u9nkwOr1Ce2C2EWmX5PsOdnBnzwTPRVI1Q80scyBYo
+          source: ./deploy
+          target: /home/u381444048/domains/grassy-powderblue-mongoose-85.hostingersite.com/public_html/
+          strip_components: 1
+          overwrite: true
+          rm: false
