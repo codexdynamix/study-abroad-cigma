@@ -49,6 +49,14 @@ function readJsonBody(): array
     return $data;
 }
 
+function textLength(string $value): int
+{
+    $count = preg_match_all('/./us', $value);
+    if ($count === false) {
+        respond(422, ['error' => 'Invalid text encoding.']);
+    }
+    return $count;
+}
 function field(array $data, string $key, int $maxLength, string $default = ''): string
 {
     $value = $data[$key] ?? $default;
@@ -56,7 +64,7 @@ function field(array $data, string $key, int $maxLength, string $default = ''): 
         respond(422, ['error' => "Invalid {$key} value."]);
     }
     $value = trim($value);
-    if (mb_strlen($value) > $maxLength) {
+    if (textLength($value) > $maxLength) {
         respond(422, ['error' => "{$key} is too long."]);
     }
     return $value;
@@ -104,7 +112,7 @@ try {
         if (!in_array($channel, ['email', 'whatsapp', 'phone'], true)) {
             respond(422, ['error' => 'Invalid preferred channel.']);
         }
-        if (mb_strlen($intakePlan) < 2 || mb_strlen($questions) < 10) {
+        if (textLength($intakePlan) < 2 || textLength($questions) < 10) {
             respond(422, ['error' => 'Please provide an intake plan and a question of at least 10 characters.']);
         }
 
