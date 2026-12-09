@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Pass Authorization header through Apache/FastCGI to PHP
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Protect sensitive files and SQL directory
+  RewriteRule ^\.env - [F,L]
+  RewriteRule ^database/ - [F,L]
+
+  # Route all /api/* requests to PHP front controller
+  RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+
+  # Serve existing static files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for client routes such as /admin
+  RewriteRule ^ index.html [L]
+</IfModule>

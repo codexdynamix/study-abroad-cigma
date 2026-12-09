@@ -1,8 +1,8 @@
 node_modules/
-.vercel/
 dist/
 screenshots/
 *.log
+.env
 New folder/
 attachments/
 artifacts/

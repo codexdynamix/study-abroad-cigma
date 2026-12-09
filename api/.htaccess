@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f [OR]
+  RewriteRule ^(bootstrap|Database|Defaults|Auth|Handlers)\.php$ - [F,L]
+  RewriteRule ^directory\.json$ - [F,L]
+</IfModule>
+
+<FilesMatch "^(bootstrap|Database|Defaults|Auth|Handlers)\.php$|^directory\.json$">
+  Require all denied
+</FilesMatch>

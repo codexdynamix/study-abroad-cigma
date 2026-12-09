@@ -1,5 +1,5 @@
-import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { apiRequest } from "@/lib/api-client";
 
 export const visitorEventSchema = z.object({
   sessionId: z.string().trim().min(4).max(80),
@@ -18,40 +18,12 @@ export const visitorEventSchema = z.object({
   viewportWidth: z.number().int().min(0).max(10000).optional().default(0),
 });
 
-export const trackVisitorEvent = createServerFn({ method: "POST" })
-  .validator((data: unknown) => visitorEventSchema.parse(data))
-  .handler(async ({ data }): Promise<{ ok: true }> => {
-    let userAgent = "";
-    try {
-      const serverMod = await import("@tanstack/react-start/server");
-      userAgent = (serverMod.getRequestHeader("user-agent") ?? "").slice(0, 260);
-    } catch {
-      userAgent = "";
-    }
+export type VisitorEventInput = z.infer<typeof visitorEventSchema>;
 
-    const { getSql } = await import("./db");
-    const sql = await getSql();
-    await sql`
-      insert into visitor_logs (
-        session_id,
-        path,
-        event_type,
-        event_label,
-        country_filter,
-        referrer,
-        viewport_width,
-        user_agent
-      ) values (
-        ${data.sessionId},
-        ${data.path},
-        ${data.eventType},
-        ${data.eventLabel},
-        ${data.countryFilter},
-        ${data.referrer},
-        ${data.viewportWidth},
-        ${userAgent}
-      )
-    `;
-
-    return { ok: true };
+export async function trackVisitorEvent(input: { data: VisitorEventInput }): Promise<{ ok: true }> {
+  const parsed = visitorEventSchema.parse(input.data);
+  return apiRequest<{ ok: true }>("/visitor-logs", {
+    method: "POST",
+    body: parsed,
   });
+}

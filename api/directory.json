@@ -1,0 +1,1090 @@
+{
+  "siteInfo": {
+    "siteTitle": "Study Abroad | Cigma Educational Consultants",
+    "brandName": "Study Abroad",
+    "agencyName": "Cigma Educational Consultants",
+    "heroEyebrow": "Your next chapter starts here",
+    "heroTitle": "Choose your future abroad.",
+    "heroDescription": "Explore selected study options in Serbia and Georgia. Cigma Educational Consultants provides intermediary guidance to help international students compare programs and prepare for institution-specific admissions.",
+    "heroNote": "This website does not submit applications or make admission decisions.",
+    "admissionsOverview": "Universities operate through independent faculties or institutions, so admissions and fees vary by destination, program, and intake. The team helps students review the applicable route.",
+    "livingOverview": "Compare everyday spending with a separate housing estimate. Tuition is program-specific and is listed in each institution's full program details; it is not included in these monthly figures.",
+    "budgetSource": "All monthly living estimates and program fees are displayed in US dollars ($). Monthly living budgets combine Numbeo single-person everyday spending estimates (excluding rent) with outside-centre one-bedroom apartment estimates. Smaller regional Serbian cities lack sufficient city-level rent samples for a full total. Confirm exact housing, utility, and tuition figures directly before committing.",
+    "housingNote": "Student dormitory eligibility and prices depend on the institution, residence status, and current availability. The estimates above use private one-bedroom apartments, not subsidized dorm beds. Confirm housing and utility terms before committing to a lease.",
+    "arrivalOverview": "Immigration and enrollment requirements depend on nationality, program, and length of stay. This is a planning checklist—not legal advice or a substitute for current institution and authority rules.",
+    "lifeOverview": "Serbia and Georgia offer different university cities, living costs, climates, language environments, and student experiences. Compare the location alongside the degree, tuition, recognition, housing, visa, and travel requirements.",
+    "communityOverview": "The country's student communities are diverse and change over time. Ethnic communities with deep local roots and international students are related parts of Serbia's story, but they are not the same thing.",
+    "benefitsOverview": "A good destination fits your subject, budget, learning style, recognition needs, and professional plans. Compare current institution requirements before choosing.",
+    "agencyOverview": "We distinguish agency guidance from institutional decisions and published university charges.",
+    "agencyRole": "The agency name supplied for this site is Cigma Educational Consultants. Cigma describes its role as an intermediary. Written authorization or a formal representative agreement for each listed institution has not been verified or published here; this site does not claim that Cigma can make admissions decisions or submit applications on an institution's behalf.",
+    "agencyIntake": "Admission, enrollment, tuition, and academic decisions remain with the selected institution. Program records are a selected directory and must be reconfirmed for the current intake.",
+    "agencyFees": "Cigma's service-fee schedule, any institution-paid commission disclosure, and cancellation or refund terms have not been finalized for publication. They are separate from tuition and fees charged by institutions.",
+    "agencyFeesNext": "Before paying an agency fee, request a written quote and service agreement that states the amount, currency, scope, payment timing, commission arrangements, cancellation rules, and refund terms. Do not treat this directory as a fee agreement.",
+    "agencyPrivacy": "This public information site does not collect or store applications. The readiness checklist runs in your browser and does not submit or store the selected program or checklist answers. No document upload, application tracking, or student account creation is available here.",
+    "agencyLegal": "Agency legal entity details, registration jurisdiction, data-controller information, a privacy contact, and an agency contact channel have not been supplied. These must be published before collecting personal or application documents. Do not send sensitive records through this page.",
+    "agencySources": "Program facts are organized from the supplied Serbia and Georgia recruitment materials and official university references. 2025/26 and 2026/27 intake details are historical where indicated and must be reconfirmed. Supplied Georgia fee estimates are package estimates, not verified university quotations.",
+    "agencyContact": "Outbound institution links and institution contact details are intentionally omitted. This version is English-only. Student testimonials and graduate outcomes are not presented as verified unless separately documented and published with permission.",
+    "closingTitle": "Compare your options, with support at every step.",
+    "closingText": "Use this directory to compare Serbia and Georgia options and prepare questions. Confirm current requirements and submit through the selected institution’s official process. This website is not an application portal.",
+    "footerTagline": "Explore thoughtfully. Apply with guidance.",
+    "footerNote": "Study Abroad is a selected information directory by Cigma Educational Consultants. Agency fees, refund terms, legal entity details, and written institutional authorization are not finalized or verified for publication. Georgia figures are recruitment-package estimates from the supplied material and are not independently verified official university quotations. Confirm tuition, admissions, recognition, visa, insurance, housing, and service charges directly with the institution and relevant authority before payment."
+  },
+  "institutions": [
+    {
+      "id": "institution-1",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Medicine",
+      "city": "Belgrade",
+      "address": "Dr Subotića 8, Belgrade",
+      "history": "The Faculty of Medicine was established in 1920 as part of the University of Belgrade, whose roots go back to the Great School founded in 1808.",
+      "highlight": "Its teaching and research cover medicine, dentistry, pharmacy, and clinical sciences, with education connected to Belgrade's teaching hospitals.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-2",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Medicine",
+      "city": "Novi Sad",
+      "address": "Hajduk Veljkova 3, Novi Sad",
+      "history": "The Faculty of Medicine was founded in 1960, the same year the University of Novi Sad was established.",
+      "highlight": "The faculty combines medical and dental education with clinical teaching and research in Novi Sad.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-3",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Pharmacy",
+      "city": "Belgrade",
+      "address": "Vojvode Stepe 450, Belgrade",
+      "history": "The Faculty of Pharmacy developed from pharmacy studies established within the University of Belgrade in 1939 and became a dedicated faculty after the Second World War.",
+      "highlight": "Its work spans pharmaceutical sciences, medicines, clinical pharmacy, and public health.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-4",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Health and Business Studies",
+      "city": "Valjevo",
+      "address": "Železnička 5, Valjevo",
+      "history": "The faculty is part of Singidunum University, a private university established in Belgrade in 2005.",
+      "highlight": "Valjevo is a smaller western Serbian university city; the faculty combines health-related and business education.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-5",
+      "university": "University of Kragujevac",
+      "faculty": "Faculty of Medical Sciences",
+      "city": "Kragujevac",
+      "address": "Svetozara Markovića 69, Kragujevac",
+      "history": "The medical faculty was established in 1977 and is a constituent unit of the University of Kragujevac.",
+      "highlight": "Its medical programmes are supported by clinical teaching and cooperation with healthcare institutions in central Serbia.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-6",
+      "university": "University of Niš",
+      "faculty": "Faculty of Medicine",
+      "city": "Niš",
+      "address": "Bulevar Dr Zorana Đinđića 81, Niš",
+      "history": "The Faculty of Medicine was founded in 1960, before the University of Niš was formally established in 1965.",
+      "highlight": "The faculty describes its mission as combining education, medical research, and healthcare activity, with a regional focus on southeastern Serbia.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-7",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Organizational Sciences (FON)",
+      "city": "Belgrade",
+      "address": "Jove Ilića 154, Belgrade",
+      "history": "FON was established in 1969 and became part of the University of Belgrade, developing from studies in organization and management.",
+      "highlight": "Its distinctive focus combines information systems and technology with management, organization, and quantitative methods.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-8",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Economics",
+      "city": "Belgrade",
+      "address": "Kamenička 6, Belgrade",
+      "history": "The Faculty of Economics was founded in 1937 as part of the University of Belgrade.",
+      "highlight": "It has a long-standing role in economics and business education and offers international and double-degree study routes.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-9",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Economics",
+      "city": "Novi Sad",
+      "address": "Novi Sad department: Vladimira Perića Valtera 4, Novi Sad; main faculty: Segedinski put 9–11, Subotica",
+      "history": "The Faculty of Economics was founded in 1960 in Subotica and later became part of the University of Novi Sad.",
+      "highlight": "The faculty teaches at multiple locations in Vojvodina. The Advanced Data Analytics in Business programme is associated with its Novi Sad department.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-10",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Business",
+      "city": "Belgrade",
+      "address": "Danijelova 32, Belgrade",
+      "history": "The Faculty of Business is part of Singidunum University, established in 2005.",
+      "highlight": "Its English-language Business Economics degree combines core business study with tracks in accounting, finance, marketing, management, and human resources.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-11",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Tourism and Hospitality Management",
+      "city": "Belgrade",
+      "address": "Danijelova 32, Belgrade",
+      "history": "The faculty is part of Singidunum University, established in 2005.",
+      "highlight": "Its teaching focus connects tourism and hospitality with business, service operations, and destination development.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-12",
+      "university": "University of Belgrade",
+      "faculty": "School of Electrical Engineering (ETF)",
+      "city": "Belgrade",
+      "address": "Bulevar kralja Aleksandra 73, Belgrade",
+      "history": "The School of Electrical Engineering became a separate faculty in 1948 and continues a university engineering tradition dating to the nineteenth century.",
+      "highlight": "ETF is a major Serbian centre for electrical engineering, computing, telecommunications, and related research.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-13",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Technical Sciences (FTN)",
+      "city": "Novi Sad",
+      "address": "Trg Dositeja Obradovića 6, Novi Sad",
+      "history": "The Faculty of Technical Sciences was founded in 1960 as one of the founding faculties of the University of Novi Sad.",
+      "highlight": "Its broad engineering campus includes technical, computing, architecture, management, and interdisciplinary study areas.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-14",
+      "university": "University of Niš",
+      "faculty": "Faculty of Electronic Engineering",
+      "city": "Niš",
+      "address": "Aleksandra Medvedeva 14, Niš",
+      "history": "The faculty was established in 1960 and became part of the University of Niš.",
+      "highlight": "Its teaching and research focus on electronics, electrical engineering, computing, and communications.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-15",
+      "university": "Belgrade Metropolitan University",
+      "faculty": "Faculty of Information Technologies",
+      "city": "Belgrade",
+      "address": "Tadeuša Košćuška 63, Belgrade",
+      "history": "Belgrade Metropolitan University was established in 2005 as a private university with a strong technology and digital-learning focus.",
+      "highlight": "The university emphasizes information technology, software engineering, digital business, and online-supported study.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-16",
+      "university": "Specialized private institution",
+      "faculty": "School of Computing (RAF)",
+      "city": "Belgrade",
+      "address": "Knez Mihailova 6, Belgrade",
+      "history": "The School of Computing was founded in 2003 as a specialist private institution and is associated with Union University in Belgrade.",
+      "highlight": "RAF is dedicated to computer science, software engineering, computing hardware, and multimedia design.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-17",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Agriculture",
+      "city": "Belgrade",
+      "address": "Nemanjina 6, Zemun, Belgrade",
+      "history": "The Faculty of Agriculture was founded in 1919. Its official history records a long-running teaching and research estate at Radmilovac from 1941/42.",
+      "highlight": "Teaching and research cover crop and animal production, food technology, soil, plant health, agricultural engineering, and agricultural economics.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-18",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Agriculture",
+      "city": "Novi Sad",
+      "address": "Trg Dositeja Obradovića 8, Novi Sad",
+      "history": "The Faculty of Agriculture was established in 1954 and became part of the University of Novi Sad.",
+      "highlight": "Its work reflects the agricultural importance of Vojvodina and spans food production, agriculture, and related sciences.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-19",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Sciences",
+      "city": "Novi Sad",
+      "address": "Trg Dositeja Obradovića 3, Novi Sad",
+      "history": "The Faculty of Sciences was founded in 1969 as a constituent faculty of the University of Novi Sad.",
+      "highlight": "It brings together mathematics, informatics, natural sciences, and tourism, with English-language master's and doctoral options.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-20",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Philosophy",
+      "city": "Belgrade",
+      "address": "Čika Ljubina 18–20, Belgrade",
+      "history": "The faculty's institutional roots reach back to the Lyceum established in Belgrade in 1838 and the early University of Belgrade.",
+      "highlight": "Its humanities and social-science departments support research, international mobility, and study across history, archaeology, sociology, and related fields.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-21",
+      "university": "University of Kragujevac",
+      "faculty": "Faculty of Economics",
+      "city": "Kragujevac",
+      "address": "Liceja Kneževine Srbije 3, Kragujevac",
+      "history": "The Faculty of Economics was established in 1960 and is one of the founding academic institutions in the development of higher education in Kragujevac.",
+      "highlight": "Its programmes connect economics and business management with public-sector financial management.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-22",
+      "university": "University of Kragujevac",
+      "faculty": "Engineering, Technical Sciences, and Rectorate programs",
+      "city": "Kragujevac and Čačak",
+      "address": "Kragujevac: Sestre Janjić 6; Čačak: Svetog Save 65; programme location depends on the faculty.",
+      "history": "The University of Kragujevac was established in 1976, building on a regional higher-education tradition that includes the Lyceum founded in Kragujevac in 1838.",
+      "highlight": "The English-language options are delivered across the university's engineering faculty, technical-sciences faculty in Čačak, and rectorate-level interdisciplinary programmes.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-23",
+      "university": "University of Kragujevac",
+      "faculty": "Rectorate and Faculty of Education",
+      "city": "Kragujevac and Jagodina",
+      "address": "Kragujevac rectorate: Jovana Cvijića bb; Jagodina Faculty of Education: Milana Mijalkovića 14.",
+      "history": "The University of Kragujevac was established in 1976. The teacher-education tradition in Jagodina dates to the nineteenth century.",
+      "highlight": "The listed study routes span sport and health-related study in Kragujevac and international teacher education in Jagodina.",
+      "accommodation": "",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-eu-medicine",
+      "university": "European University",
+      "faculty": "General Medicine",
+      "city": "Tbilisi",
+      "address": "Tbilisi, Georgia",
+      "history": "European University is a Georgian higher-education institution included in the supplied Georgia study-package material.",
+      "highlight": "The supplied package lists a six-year General Medicine degree and an estimated annual tuition of $5,500.",
+      "accommodation": "Accommodation and monthly living costs are not stated in the supplied General Medicine package and must be confirmed directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-eu-dentistry",
+      "university": "European University",
+      "faculty": "Dentistry BDS",
+      "city": "Tbilisi",
+      "address": "Tbilisi, Georgia",
+      "history": "European University is a Georgian higher-education institution included in the supplied Georgia study-package material.",
+      "highlight": "The supplied package lists a five-year Dentistry BDS degree and an estimated annual tuition of $5,500.",
+      "accommodation": "Accommodation and monthly living costs are not stated in the supplied Dentistry package and must be confirmed directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-medicine",
+      "university": "University of Georgia",
+      "faculty": "General Medicine",
+      "city": "Tbilisi",
+      "address": "Tbilisi, Georgia",
+      "history": "University of Georgia is a Georgian higher-education institution included in the supplied study-package material.",
+      "highlight": "The supplied package lists a six-year General Medicine degree and an estimated annual tuition of $6,000.",
+      "accommodation": "Accommodation and monthly living costs are not stated in the supplied General Medicine package and must be confirmed directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-dentistry",
+      "university": "University of Georgia",
+      "faculty": "Dentistry BDS",
+      "city": "Tbilisi",
+      "address": "Tbilisi, Georgia",
+      "history": "University of Georgia is a Georgian higher-education institution included in the supplied study-package material.",
+      "highlight": "The supplied package lists a five-year Dentistry BDS degree and an estimated annual tuition of $5,500.",
+      "accommodation": "Accommodation and monthly living costs are not stated in the supplied Dentistry package and must be confirmed directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-bsru-medicine",
+      "university": "Batumi Shota Rustaveli State University",
+      "faculty": "Faculty of Natural Sciences and Health Care (Medical Doctor MD)",
+      "city": "Batumi",
+      "address": "35/32 Ninoshvili/Rustaveli St, Batumi, Georgia",
+      "history": "Batumi Shota Rustaveli State University is a public higher-education institution in Georgia’s Black Sea coastal city of Batumi.",
+      "highlight": "Offers an English-taught six-year Medical Doctor (MD) degree with coastal clinical training and lower living costs than the capital.",
+      "accommodation": "Private apartment rentals in Batumi vary seasonally; verify university housing and lease terms directly.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-business",
+      "university": "University of Georgia",
+      "faculty": "School of Business and Administrative Studies",
+      "city": "Tbilisi",
+      "address": "77a Merab Kostava St, Tbilisi, Georgia",
+      "history": "The School of Business and Administrative Studies at the University of Georgia runs English-taught undergraduate and graduate business degrees in Tbilisi.",
+      "highlight": "Focuses on international business administration, finance, management, and entrepreneurship in an English-medium cohort.",
+      "accommodation": "Student housing is typically arranged privately in nearby Saburtalo or Vake districts.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-ug-it",
+      "university": "University of Georgia",
+      "faculty": "School of Science and Technology (Informatics)",
+      "city": "Tbilisi",
+      "address": "77a Merab Kostava St, Tbilisi, Georgia",
+      "history": "The School of Science and Technology at the University of Georgia teaches English-medium computing and engineering programs.",
+      "highlight": "Covers software development, algorithms, databases, and applied IT systems across 240 ECTS.",
+      "accommodation": "Private shared flats and student residences are concentrated near Kostava Street and Saburtalo metro stations.",
+      "visible": true
+    },
+    {
+      "id": "institution-georgia-eu-business",
+      "university": "European University",
+      "faculty": "Faculty of Business and Technology",
+      "city": "Tbilisi",
+      "address": "76 Davit Guramishvili Ave, Tbilisi, Georgia",
+      "history": "European University’s Faculty of Business and Technology offers English-taught management and applied technology pathways in Tbilisi.",
+      "highlight": "Combines foundational management, analytics, and digital business coursework under Bologna ECTS structures.",
+      "accommodation": "Students typically rent private shared apartments near Nadzaladevi or Saburtalo.",
+      "visible": true
+    }
+  ],
+  "programs": [
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Medicine",
+      "description": "English-taught medical studies for international students.",
+      "details": [
+        "The English-language offering is integrated academic Medicine. The official student portal organizes course resources for all six study years.",
+        "The portal lists Biology and Chemistry entrance-exam preparation materials and a 2024 rulebook governing the organization of integrated Medicine studies in English.",
+        "The English-language student portal also publishes course notices by year. The current page lists first-year Medicine and Society and English Language I, second-year Chemistry in Medicine and Medical Physiology, and third-year Pathology.",
+        "The portal publishes a 2026/27 call for doctoral academic studies in English. That doctoral call is separate from the integrated Medicine degree.",
+        "The faculty page reviewed did not show a current first-year English Medicine call with intake seats, tuition, required application documents, or deadlines; no values are stated here for those items."
+      ],
+      "id": "program-1",
+      "institutionId": "institution-1",
+      "visible": true
+    },
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Novi Sad",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Medicine",
+      "description": "Six-year English-taught integrated programs in General Medicine and Dental Medicine.",
+      "details": [
+        "Medicine is an integrated first- and second-cycle degree lasting six years and carrying 360 ECTS; the awarded title is Doctor of Medicine (M.D.). The 2026/27 second admission term advertised 15 places.",
+        "Dental Medicine is an integrated first- and second-cycle degree lasting six years and carrying 360 ECTS; the awarded title is Doctor of Dental Medicine (D.M.D.). The 2026/27 second admission term advertised 13 places.",
+        "The published annual tuition for 2026/27 was $7,606 for Medicine and $7,606 for Dental Medicine. The fee included online library resources and electronic textbooks.",
+        "Eligibility required completed secondary school/high school or medical secondary school covering grades 9–12. Applicants under the UK school system needed A-level completion (year 12). Applicants needed adequate English.",
+        "All first-year applicants had to pass Biology and Chemistry entrance tests. The 2026/27 second-term tests were scheduled online on September 8, 2026, 12:00–15:00 CET; candidates could request an on-site exam in advance. Applicants without accepted English-language evidence were scheduled for a language test on the same date. The result list was due the next day or by September 10.",
+        "English proficiency could be documented with an appropriate certificate such as IELTS or TOEFL, or assessed by the Admissions Board. Native English speakers and applicants previously educated in English were exempt from the language check.",
+        "Early applications used the application form and copies of school certificates in the original language and Serbian translation. The final application and full-document deadline for the second 2026/27 term was September 4, 2026, 13:00 CET.",
+        "Pre-exam documents: application form; transcripts for each school grade, where applicable, in the original language and notarized Serbian translation; final school-leaving diploma/certificate in the original language and notarized Serbian translation; application-fee proof; birth certificate and notarized Serbian translation; passport copy; and the Serbian authority's decision recognizing the secondary-school documents.",
+        "Foreign secondary-school records had to be officially validated (Apostille or applicable full legalization), translated into Serbian by an authorized interpreter/translation service, and recognized by the competent Serbian authority. The original recognition decision and original records had to reach the faculty before the academic year began.",
+        "The application and entrance-exam fee was $60 for applicants paying from abroad. It was non-refundable, including when a candidate did not attend or pass the exam or cancelled enrollment. Bank-transfer charges were separate.",
+        "The optional recorded preparation course offered 45 hours of Biology and 45 hours of Chemistry; the published price was $652 per subject.",
+        "Admitted candidates had to confirm registration by September 17, 2026, 13:00 CET, with proof of the first tuition installment. For foreign applicants, the minimum first installment was $1,901 (25% of annual tuition); it was non-refundable after the enrollment deadline. A candidate who missed the confirmation deadline was treated as having declined the place.",
+        "Original documents to provide after arrival: birth certificate with notarized Serbian translation; original secondary-school diploma translated into Serbian; original decision recognizing the secondary-school qualification (published deadline October 31, 2026); original transcripts; two student application forms; the University of Novi Sad student index; two 3.5 × 4.5 cm photographs; first-installment tuition proof; registration-fee proof (published amount $51); and current health-insurance proof.",
+        "Students requiring an entry visa were issued an attendance certificate after registration and payment of the first tuition installment. The faculty instructed admitted students to apply for a Serbian D-type visa through the relevant Serbian consular authority and then obtain the residence/study authorization required for their stay.",
+        "Transfer applicants could be considered for the corresponding year after completing prior years, subject to curriculum and examination equivalence and the faculty's Admissions Board approval. At least half the intended degree (three years/180 ECTS) had to be completed at the Novi Sad faculty.",
+        "The listed 2026/27 second-term dates have passed. The published figures are retained as that intake's facts, not as current-cycle dates."
+      ],
+      "id": "program-2",
+      "institutionId": "institution-2",
+      "visible": true
+    },
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Pharmacy",
+      "description": "HYGIEIA — Health and Wellbeing Across the Lifespan.",
+      "details": [
+        "HYGIEIA (Health and Wellbeing Across the Lifespan) is listed as a new master's programme in the 2026/27 Study in Serbia catalogue.",
+        "The catalogue announcement identifies the faculty and degree level but does not publish the programme's duration, ECTS, curriculum, entry criteria, tuition, or application dates. Those particulars are not stated here."
+      ],
+      "id": "program-3",
+      "institutionId": "institution-3",
+      "visible": true
+    },
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Valjevo",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Health and Business Studies",
+      "description": "Nursing bachelor's program.",
+      "details": [
+        "The 2026/27 catalogue announcement lists Nursing as a new bachelor's-level programme at Singidunum University's Faculty of Health and Business Studies.",
+        "The announcement does not publish the programme's duration, ECTS, curriculum, entry criteria, tuition, or application dates. Those particulars are not stated here."
+      ],
+      "id": "program-4",
+      "institutionId": "institution-4",
+      "visible": true
+    },
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Kragujevac",
+      "university": "University of Kragujevac",
+      "faculty": "Faculty of Medical Sciences",
+      "description": "English-language integrated Medicine and Pharmacy programs, plus doctoral studies in medical and pharmaceutical sciences.",
+      "details": [
+        "Integrated Medicine in English lasts six years and carries 360 ECTS. The 2026/27 preliminary fourth enrollment round advertised 39 self-financed first-year places.",
+        "Integrated Pharmacy in English lasts five years and carries 300 ECTS. The 2026/27 preliminary fourth enrollment round advertised one self-financed first-year place.",
+        "Medicine's stated educational purpose is to prepare doctors for primary, secondary, and tertiary healthcare, regulatory bodies, education, and medical research. The course aims include current theoretical and practical medical knowledge and diagnostic and therapeutic professional skills.",
+        "Pharmacy's stated purpose is to prepare graduate pharmacists (Master of Pharmacy) for complex professional work in the pharmaceutical industry, regulatory bodies, and healthcare.",
+        "Doctoral Academic Studies in Medical Sciences last six semesters/three academic years and carry 180 ECTS. Applicants need at least 300 ECTS from basic and master's academic studies or integrated studies, an overall average of at least 8.00, and a prior degree in a listed eligible area: medical, pharmaceutical, dental, veterinary, biological, chemical, or psychological sciences; physical education and sport; or special education and rehabilitation.",
+        "Doctoral Academic Studies in Pharmaceutical Sciences last six semesters/three academic years and carry 180 ECTS. Applicants need at least 300 ECTS from basic and master's academic studies or integrated studies, an overall average of at least 8.00, and a prior degree in pharmaceutical, veterinary, biological, or chemical sciences.",
+        "The 2026/27 faculty page published preliminary and final ranking lists for Medicine and Pharmacy. The announced enrollment round is historical; the next intake's seats, dates, fees, and admission rules were not established by that notice."
+      ],
+      "id": "program-5",
+      "institutionId": "institution-5",
+      "visible": true
+    },
+    {
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Niš",
+      "university": "University of Niš",
+      "faculty": "Faculty of Medicine",
+      "description": "English-taught programs in General Medicine, Dental Medicine, and Pharmacy.",
+      "details": [
+        "The English-language programs named in the supplied official faculty information are General Medicine, Dental Medicine, and Pharmacy.",
+        "The faculty's stated work combines higher education, medical research, and healthcare activity. Its educational mission includes training doctors of medicine, doctors of dental medicine, pharmacists, and professional nurses/technicians.",
+        "The faculty describes progression into doctoral study, academic and healthcare specializations, applied study, and continuing professional education.",
+        "The reviewed English-language faculty landing page did not publish program-specific duration, ECTS, tuition, entry documents, exams, seat numbers, or current application dates; no values are inferred."
+      ],
+      "id": "program-6",
+      "institutionId": "institution-6",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Organizational Sciences (FON)",
+      "description": "English-taught bachelor's and master's degrees in Management and Organization, Financial Engineering, and Business Analytics.",
+      "details": [
+        "The supplied faculty/program information names English-taught bachelor's and master's study in Management and Organization, Financial Engineering, and Business Analytics.",
+        "The 2026/27 catalogue announcement specifically lists the new bachelor's programmes Management and Organization and Information Systems and Technologies, plus the master's programme Financial Management, Control and Managerial Accounting.",
+        "The faculty's public site separates undergraduate, master's, specialist, and doctoral study. Its institutional description says its study programmes combine quantitative and information-technology foundations with organization and management.",
+        "The public pages reviewed do not supply one complete English curriculum, fee schedule, document checklist, or intake calendar for the named programs. No such details are invented here."
+      ],
+      "id": "program-7",
+      "institutionId": "institution-7",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Economics",
+      "description": "International double-degree bachelor's tracks with the University of London/LSE, plus English-taught master's programs in Economics and Finance.",
+      "details": [
+        "The supplied programme information names international double-degree bachelor's tracks with the University of London and the London School of Economics (LSE), as well as English-taught master's study in Economics and Finance.",
+        "The faculty's official English homepage describes it as an educational and scientific institution in economics, business management, and statistics, founded in 1937.",
+        "The reviewed English homepage did not publish the current track-by-track curriculum, award combination, entry requirements, tuition, required documents, or current deadlines. Those details are not filled with estimates."
+      ],
+      "id": "program-8",
+      "institutionId": "institution-8",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Novi Sad",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Economics",
+      "description": "English-language undergraduate programs in Economics and Business, and the master's program Advanced Data Analytics in Business.",
+      "details": [
+        "Economics and Business is an English-language undergraduate academic programme. Its published first-year curriculum lists Microeconomics; Business and Financial Mathematics; Information Technology and Systems; Macroeconomics; Fundamentals of Accounting; Basic Statistical Analysis; and a foreign-language elective (English for Economists or German for Economists). The second-year list includes Management; Monetary Policy and Public Finance; Marketing; Development Economics; Marketing Channel; Introduction to Agricultural Economics; International Economics; and the Business Economics or Entrepreneurship elective.",
+        "Advanced Data Analytics in Business (ADA) is an interdisciplinary, English-taught master's academic programme at the Faculty of Economics in Subotica's Novi Sad department. It lasts two years/four semesters and carries 120 ECTS; the diploma title is Master of Computer Science in Social Sciences. The published planned intake was 25.",
+        "ADA's learning outcomes cover understanding, preparing, modelling and evaluating big data and applying business solutions through programming, statistics, machine learning, data manipulation and visualization, while observing ethics. Courses are also delivered by visiting professors from partner universities in Italy, Austria, Germany, Greece, France, and the Centre for Research and Technology Hellas.",
+        "ADA has eight compulsory courses and five electives selected from a basket of ten, taught over the first three semesters; semester four is for the master's thesis. Each course carries 7 ECTS, company practice carries 4 ECTS, and the thesis carries 18 ECTS. The optional zero-credit Data Campus course is offered before regular classes to help students build prerequisite knowledge.",
+        "The published ADA course list includes Academic Writing; Advanced Analytics with SPSS; Advanced Econometrics; Big Data Fundamentals; Business and Decision Modeling; Business Cases; Deep Learning; Designing Communication of Results; Digital Marketing Analytics; Financial Analytics; Internship; Machine Learning; Managing, Storing and Visualising Big Data; Master's Thesis; Quantitative Fundamentals; R for Data Science; Social Media Analytics; Supply Chain and Operational Analytics; Time Series; and Transaction-Based Analytics and Recommendation Systems.",
+        "ADA entry requires relevant completed bachelor's study of at least three years/180 ECTS or four years/240 ECTS. Ranking uses the bachelor's overall average and study duration; where candidates tie on the calculated success coefficient, the shorter period of prior study is preferred.",
+        "ADA application documents listed for 2026/27: identity document or passport; bachelor's diploma, supplement, or completion certificate; prior-study curriculum; and English-language evidence. The page recommends a Cambridge Advanced certificate, IELTS, or proof of prior secondary education in English. Originals are presented at application; copies are replaced with originals or certified copies at enrollment.",
+        "Foreign applicants are assessed under the same academic conditions as Serbian applicants and must provide English-language evidence and health insurance. A foreign diploma must be recognized; if recognition is pending by the deadline, conditional enrollment may be possible with proof the recognition process has started, subject to the diploma being recognized and relevant.",
+        "The published 2026/27 ADA application period was October 5–16, 2026 (online); the test was October 20; enrollment was October 26–27; lectures were scheduled to begin November 2. Tuition was $4,889 per academic year. These dates have passed."
+      ],
+      "id": "program-9",
+      "institutionId": "institution-9",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Belgrade",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Business",
+      "description": "Four-year English-taught Business Economics bachelor's programme.",
+      "details": [
+        "The four-year English-taught Business Economics bachelor's programme provides study tracks in Accounting and Auditing; Finance and Banking; Marketing and Management; and Human Resources Management. The awarded title is Bachelor of Science in Economics.",
+        "The programme develops business-economics knowledge for management, finance, accounting, marketing and organizational work. Teaching includes case studies, applied software in economic subjects, and development of both professional and interpersonal business skills. English is compulsory and a second foreign language is optional. Current-semester course books and study materials are included in tuition.",
+        "The published first-year curriculum includes Economics; English Language 1; Fundamentals of Computing; Quantitative Methods; Law; Accounting; Management; and Social Psychology. The second-language electives in the published course catalogue include Italian, Greek, Russian, French, German, and Spanish.",
+        "The published second-year curriculum includes Business Finance; International Economics; English Language 2; Marketing; Management Accounting; Banking; Databases; and Organizational Behaviour and Corporate Culture. Electives include Monetary Economics, Human Resource Management, Marketing Research, Financial Reporting, Public Finance, Recruitment and Selection of Human Resources, Advertising, Audit and Audit Regulations, Corporate Finance, Digital Human Resource Management, Project Management, Internal Audit, Investments, Contemporary Labour Market, International Management, and Accounting Information Systems.",
+        "The published later-year course map includes Entrepreneurship; Electronic Business; English Language 3 and 4; Strategic Management; Financial Statements Analysis; Practical Research and Business Skills; Internship; and a Final Paper. The listed elective baskets include Monetary Economics, Human Resource Management, Marketing Research, Financial Reporting, Public Finance, Recruitment and Selection of Human Resources, Advertising, Audit and Audit Regulations, Corporate Finance, Digital Human Resource Management, Project Management, Internal Audit, Investments, Contemporary Labour Market, International Management, Accounting Information Systems, Financial Markets, Employee Relations, Consumer Behaviour, Forensic Accounting, Risk Management, Employee Development, Digital Marketing, Audit Methodology, Valuation, Labour Law, Marketing Logistics, and Special Financial Reports.",
+        "After completing the online pre-admission form, candidates receive login details for the entrance-exam platform and can access preparation materials there. The reviewed page does not specify the current exam format or exam date.",
+        "Published career areas include management of business functions; organizational change and crisis management; financial and management accounting; financial and investment decisions; financial analysis; banking; marketing; planning, organizing, managing and controlling business processes; organizational development; restructuring; and business consulting.",
+        "Published English-program tuition is $4,237 per 60 ECTS. Course materials are included. A separate master's Business Economics or Tourism program fee was not specified on the reviewed bachelor's pages."
+      ],
+      "id": "program-10",
+      "institutionId": "institution-10",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Belgrade",
+      "university": "Singidunum University",
+      "faculty": "Faculty of Tourism and Hospitality Management",
+      "description": "Four-year English-taught Tourism and Hospitality bachelor's programme with Tourism, Hospitality, and Food Economics options.",
+      "details": [
+        "Tourism and Hospitality is a four-year programme leading to the academic title Bachelor of Science in Economics. Its stated focus is professional preparation for the tourism and hospitality sectors.",
+        "The programme uses a multidisciplinary approach combining economics, information technology, and foreign-language study. A professional internship is part of the degree.",
+        "Elective specializations include Tourism, Hospitality, and Food Economics. The Gastronomy option combines general economics and tourism courses with restaurant management, gastronomy, and food technology. Its subject matter includes food quality, food production processes, nutrition, cooking methods, food-safety and quality systems, and the cultural and geographic dimensions of food.",
+        "The published first-year course list includes Economics (8 ECTS); Social Psychology (8); Tourism Economics (8); Quantitative Methods (8); Accounting (8); Business Informatics (8); English Language 1 (6); and a second-language option (6). Listed second-language choices are Spanish, Italian, German, Russian, French, Greek, and Chinese.",
+        "The published second-year list includes Management (8 ECTS); Entrepreneurship (8); Marketing in Tourism and Hospitality (8); Law (8); Tourist Regions and Environment (8); English Language 2 (6); a second-language course (6); and an elective such as Tourism Destination Management, Human Resources Management in Hospitality, or International Gastronomy (8 each).",
+        "The published third-year list includes Hotel Business (8 ECTS); an elective such as Event Management in Tourism and Hospitality, Financial Business in Tourism and Hospitality, or Food Technology (8 each); Information Systems in Tourism and Hospitality (6); Cultural Heritage and Tourism (8); English Language 3 (4); a second-language course (4); and a practical-skills elective in Tourism, Hospitality, or Food Economics (6).",
+        "The published fourth-year list includes Tourism and Health (8 ECTS); Consumer Behaviour and Protection in Tourism (8); an elective practicum in Tourism and Transport Systems, Hotel Design and Construction, or Innovations in Hospitality (6); Sustainable Tourism (8); Restaurant Business Management (8); a Thematic Tourism elective (6); English Language 4 (4); a second-language course (4); Communication Skills in a Business Environment (3); Professional Internship (3); Final Thesis—Course (1); and Final Thesis (1).",
+        "The published curriculum also lists Quality Management in Hospitality (6 ECTS) and Food Safety (6) in the final-year course material. The programme's elective choices let students concentrate on tourism, hospitality, or food economics.",
+        "Published career areas include hotel and spa/wellness management; catering and restaurant management; travel agencies and tourism organizations; service-quality development; event management; sales; consulting; marketing; human resources; and market research. Graduates may also work in transport, trade, banking, insurance, and public or private organizations.",
+        "The programme is certified by UN Tourism TedQual. Published tuition for English-language study is $4,237 per 60 ECTS; course materials are included.",
+        "After online application, the candidate receives access details for the entrance-exam platform and its preparation materials. The reviewed programme page does not state current application documents, exam format/date, or intake calendar."
+      ],
+      "id": "program-11",
+      "institutionId": "institution-11",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "School of Electrical Engineering (ETF)",
+      "description": "Electrical engineering and computer science study options at the University of Belgrade.",
+      "details": [
+        "The school's English homepage describes four study programmes in total: two bachelor's programmes, one master's programme, and one doctoral programme. It reports more than 1,000 students enrolling in these programmes each year.",
+        "The school's stated educational and research fields are electrical engineering and computer science. Its mission includes high-quality teaching, creativity, responsibility, research interest, teamwork, and preparation of engineers for companies and technological development.",
+        "The homepage reviewed does not name which of its four programmes is offered in English or publish an English-language curriculum, duration, ECTS, tuition, entry criteria, documents, or intake dates. No program-level facts are inferred from the institutional overview."
+      ],
+      "id": "program-12",
+      "institutionId": "institution-12",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Novi Sad",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Technical Sciences (FTN)",
+      "description": "A wide English-taught selection in engineering, computing, architecture, energy, transport, and related fields.",
+      "details": [
+        "Bachelor's programs include Production Engineering; Mechanization and Construction Engineering; Energy and Process Engineering; Technical Mechanics and Technical Design; Power, Electronic and Telecommunication Engineering; Computing and Control Engineering; Power Software Engineering; Measurement and Control Engineering; Software Engineering and Information Technologies; Biomedical Engineering; Civil Engineering; Disaster Risk Management and Fire Safety; Architecture; Scene Architecture, Technique and Design; Traffic and Transport Engineering; Postal Traffic and Telecommunications; Industrial Engineering; Engineering Management; Information Systems Engineering; Graphic Engineering and Design; Environmental Engineering; Safety at Work; Mechatronics; Geodesy and Geoinformatics; Engineering Animation; Clean Energy Technologies; and Information Engineering.",
+        "Master's programs include Production Engineering; Mechanization and Construction Engineering; Energy and Process Engineering; Technical Mechanics and Technical Design; Power, Electronic and Telecommunication Engineering; Computing and Control Engineering; Software Engineering and Information Technologies; Power Software Engineering; Civil Engineering; Disaster Risk Management and Fire Safety; Architecture; Digital Techniques, Design and Production in Architecture; Regional Development Planning and Management; Scene Architecture and Design; Scene Architecture and Technique; Traffic and Transport Engineering; Postal Traffic and Telecommunications; Industrial Engineering; Engineering Management; Information Systems Engineering; Graphic Engineering and Design; Environmental Engineering; Safety at Work; Water Treatment and Safety Engineering; Mechatronics; Geodesy and Geoinformatics; Mathematics in Engineering; Engineering Animation; Biomedical Engineering; Clean Energy Technologies; Information Engineering; Measurement and Control Engineering; Information and Analytics Engineering; and Information Security.",
+        "The faculty also lists an applied master's in Engineering Management (MBA), and doctoral programs in Mechanical Engineering; Power, Electronic and Telecommunication Engineering; Computing and Control Engineering; Civil Engineering; Architecture; Scene Design; Traffic Engineering; Industrial Engineering / Engineering Management; Graphic Engineering and Design; Environmental Engineering; Safety at Work; Mechatronics; Mathematics in Engineering; Geodesy and Geoinformatics; Engineering Animation; Biomedical Engineering; and Information Systems Engineering.",
+        "FTN's 2026/27 English-programme page lists programme titles by degree level but does not state duration or ECTS for each title. The applied Engineering Management MBA is identified separately as a master's applied programme; its duration is not stated on that catalogue page."
+      ],
+      "id": "program-13",
+      "institutionId": "institution-13",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Niš",
+      "university": "University of Niš",
+      "faculty": "Faculty of Electronic Engineering",
+      "description": "English-taught programs in Electrical Engineering, Computing, and Electronics.",
+      "details": [
+        "The English bachelor's programme is Electrical Engineering and Computing. The current English programme information identifies Communications and Information Technologies as the available bachelor's module for English study.",
+        "First-year curriculum, semester one: Mathematics 1 (7 ECTS); Fundamentals of Theoretical Electrical Engineering 1 (7); Physics (6); Introduction to Computing (6); and Introduction to Engineering (4). Semester two: Mathematics 2 (6); Fundamentals of Algorithms and Programming (7); Fundamentals of Theoretical Electrical Engineering 2 (7); Electronic Devices (6); and Introduction to Electronics (4).",
+        "The first-year subject outlines cover linear algebra and analytic geometry; electrostatics, steady currents and circuit analysis; mechanics, fluids, heat, waves, optics and atomic/nuclear physics; data representation, logic, computer architecture, software and networks; energy conversion, control, mechatronics and communications; calculus; algorithms and C programming; electromagnetism and AC circuits; semiconductor devices; and electronic circuits and systems.",
+        "For years two through four, the English programme page directs students to the Communications and Information Technologies diploma supplement for the full course list.",
+        "Bachelor admission requires a completed secondary-school qualification, application documents, a mathematics entrance examination, and an interview with the Enrollment Commission. The math exam is written, lasts three hours, is scored out of 60, and requires at least 14 points to pass. In 2026/27 the third-term exam was scheduled for September 22, 2026, online or on site; that date has passed.",
+        "Bachelor application documents listed: signed application form; birth certificate (with English translation if needed); all secondary-school transcripts and final diploma/certificate with required Serbian or English translations; passport data-page copy; English-language certificate or a faculty English exam (written and oral; applicants from native-English-speaking countries are exempt); signed data-processing consent; payment-instruction request; and application-fee proof.",
+        "Accepted bachelor's candidates register with a signed registration form, digital photo, tuition-payment request and tuition proof, and current health-insurance proof. Original documents uploaded during application must be presented to Student Affairs after arrival.",
+        "Published 2026/27 bachelor's fees: application fee $109; annual tuition $3,803; optional entrance-math preparation course $380. The registration fee was non-refundable after application withdrawal. The optional preparation course comprised 30 hours and was scheduled August 24–September 4, 2026.",
+        "English-taught master's study is one year/two semesters, 60 ECTS, awarding Master in Electrical Engineering and Computing. The prerequisite is an accredited electrical/computer-engineering bachelor's degree with at least 240 ECTS. The five listed programmes are Electrical Power Engineering; Electronics and Microsystems; Computing and Informatics; Communications and Information Technologies; and Control Systems. Published annual tuition was $4,346 and the application fee $109.",
+        "Master's application documents listed: signed application and data-processing consent; birth certificate; bachelor's diploma; transcript with GPA; previous-study curriculum; passport copy; English-proficiency evidence (TOEFL, IELTS, or other accepted proof); application-payment request and proof. Accepted candidates additionally submit a registration form, digital photo, passport copy, and tuition-payment proof.",
+        "After arrival, master's students must provide their student index, current health insurance, Serbian visa, English-proficiency evidence, diploma-recognition certificate, diploma and supplement translated into Serbian, and two 4.5 × 3.5 cm photographs. Foreign qualifications must be recognized in parallel with the faculty application.",
+        "English-language doctoral studies last three years/six semesters, total 180 ECTS, and award Doctor of Science in Electrical Engineering and Computing. Entry requires a relevant second-cycle master's degree totaling 300 ECTS in electrical and computer engineering. The ten doctoral fields are Electrical Power Engineering; Electronics; Metrology and Measurement Technique; Nanotechnologies and Microsystems; Applied Mathematics; Applied Physics; Computing Science and Informatics; Communications and Information Technologies; Theoretical Electrical Engineering; and Control Systems. Published annual tuition was $5,433 and the application fee $109."
+      ],
+      "id": "program-14",
+      "institutionId": "institution-14",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Belgrade",
+      "university": "Belgrade Metropolitan University",
+      "faculty": "Faculty of Information Technologies",
+      "description": "A private, technology-focused university with English-language programs in Software Engineering, Information Systems, and Game Development.",
+      "details": [
+        "The supplied institution information names English-language study in Software Engineering, Information Systems, and Game Development.",
+        "The 2026/27 catalogue announcement additionally lists Digital Business at master's level and Software Engineering at doctoral level.",
+        "The English homepage fetch returned only the institution's cookie notice. No public curriculum, admission checklist, tuition schedule, or current-cycle dates could be verified from that page."
+      ],
+      "id": "program-15",
+      "institutionId": "institution-15",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Belgrade",
+      "university": "Specialized private institution",
+      "faculty": "School of Computing (RAF)",
+      "description": "A specialized private institution in Belgrade focused on Computer Science, Software Engineering, and IT.",
+      "details": [
+        "Undergraduate academic programmes: Computer Science, Computer Engineering, Software Engineering, and Multimedia Design. Undergraduate applied study: Information Technology.",
+        "Master's programmes: Computer Science, Computer Engineering, Software Engineering, Information Systems, and Multimedia Design. Doctoral programmes: Computer Science, Computer Engineering, and Multimedia Design.",
+        "The entrance-preparation page publishes undergraduate duration and intake capacity: Computer Science, four years/240 ECTS/75 places; Computer Engineering, four years/240 ECTS/180 places; Software Engineering, four years/240 ECTS/60 places; Multimedia Design, four years/240 ECTS/20 places; and applied Information Technology, three years/180 ECTS/60 places. The page does not state capacities for master's or doctoral programmes.",
+        "The published foreign-student annual tuition is $4,889 for undergraduate, master's, and doctoral study except Multimedia Design; $5,867 for Multimedia Design; and $2,934 for applied study. Fees are stated per academic year in US dollars; confirm current payment currency and transfer instructions with the faculty.",
+        "The tuition page excludes the MCF master's programme from the standard $4,889 category but does not give a separate MCF amount.",
+        "Paying the $4,889 fee in installments costs $5,433 total: $2,173 at enrollment, $1,630 by December 31, and $1,630 by April 1. Paying the $5,867 Multimedia Design fee in installments costs $6,519: $2,608 at enrollment, $1,956 by December 31, and $1,956 by April 1. Paying the $2,934 applied-study fee in installments costs $3,260: $1,304 at enrollment, $978 by December 31, and $978 by April 1.",
+        "The published tuition package includes classes, practical classes, consultations, exams, printed/electronic materials, software licenses, internet access, faculty resources, and ordinary study certificates, forms, and diplomas.",
+        "Scholarship information: ten top-ranked graduates at the Serbian IT Olympiad and national informatics competition can receive full undergraduate scholarships; twenty partial scholarships of 50% are offered to other graduates with national informatics competition results. Award winners in Serbian national mathematics or physics competitions may apply for full or partial Computer Engineering scholarships. The published annual deadline is May 31, with results by June 10.",
+        "During-study awards include a 50% following-year tuition exemption for qualifying students with a GPA above 8.5 and all exams passed in the January/June period; a 10% following-year discount for students who pass all exams by the end of June (if not holding another scholarship); specified tuition waivers for top-performing RAF graduates entering master's study; and six doctoral scholarships split across Computer Science, Software Engineering, and Computer Engineering, requiring at least a 9.0 prior-study GPA and comparable prior curriculum. Employed teaching assistants/associates may receive free master's/doctoral study under the published conditions."
+      ],
+      "id": "program-16",
+      "institutionId": "institution-16",
+      "visible": true
+    },
+    {
+      "field": "science",
+      "label": "Science & humanities",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Agriculture",
+      "description": "English-taught master's and doctoral study in environmental protection, sustainable agriculture, food science, and the agri-food value chain.",
+      "details": [
+        "Environmental Protection in Agriculture is a multidisciplinary one-year master's programme (two semesters, 60 ECTS) leading to Master Engineer of Environmental Protection. Its stated focus is natural-resource management in agriculture, including soil, water, biodiversity, environmentally sound production, and safe food.",
+        "Required curriculum areas include agroecology, microbiology, biodiversity, natural-resource management in agriculture, ecological interactions, the environmental role of microorganisms, and economic/legal frameworks for sustainable use and environmental policy. The programme includes practical work and a master's thesis.",
+        "Elective areas include GIS and precision farming; field-crop production; fruit growing and viticulture; animal husbandry; plant protection; ecological aquaculture; ecological farming of invertebrates; wastewater treatment; and environmental aspects of epizootiology.",
+        "Published tuition is $2,390 per academic year. General entry routes are an undergraduate degree with at least 240 ECTS; a 180-ECTS undergraduate degree plus master's academic study; or integrated study of at least 300 ECTS. Candidates need English proficiency.",
+        "Master's application documents: completed application form; proof that foreign-qualification recognition has started; copies of prior diplomas and supplements; evidence of published scientific work if applicable; English proficiency evidence at B2 or above (including accepted certificates or prior education in English), or completion of the faculty's English test; application-fee proof ($54); and signed data-processing authorization. The English test fee was $39.",
+        "Recognition of foreign qualifications had to be initiated no later than 15 days before the application deadline. Candidates admitted to the master's programme submit certified diploma/supplement copies and originals for checking, the final recognition decision, birth certificate, health-insurance policy, electronic SV-20 form, two recent 4.5 × 3.5 cm photographs, and proofs of the registration-cost fee ($53), tuition ($2,390), and Career Development Center fee ($3).",
+        "The published 2026 master's timeline placed the university call in May, faculty applications in September, ranking lists in October, and enrollment in October. Those dates have passed.",
+        "Agri-Food Value Chain is a multidisciplinary doctoral programme combining agronomy, food science and technology, and agricultural economics. It lasts three years/six semesters, carries 180 ECTS, and awards Doctor of Biotechnical Sciences. Published self-financed tuition is $5,215 per academic year.",
+        "The doctoral curriculum has four course groups: mandatory Research Design; three mandatory soft-skills courses (scientific writing/research dissemination, intellectual property/patents, and communication/presentation); three selected methodological electives in the first semester; and two selected topic-specific electives from a portfolio of more than 40 courses. The second and third years are dedicated to research.",
+        "Doctoral entry requires at least 300 ECTS from undergraduate plus master's study or integrated study, an overall average of at least 8.00 (or relevant scientific publications for candidates below 8.00), and English proficiency. Before applying, candidates review available research proposals and obtain confirmation from a prospective supervisor that they are eligible for a particular project.",
+        "Doctoral application documents: completed application form; supervisor confirmation for a specific research proposal; proof that foreign-qualification recognition has started; copies of first- and second-cycle diplomas and supplements; published-paper evidence if applicable; B2-or-higher English evidence or the faculty's English test; application-fee proof ($54); and signed data-processing authorization. The English test fee was $39.",
+        "Recognition of foreign qualifications had to be initiated at least 15 days before the doctoral application deadline. Admitted doctoral candidates submit certified copies and originals of prior diplomas/supplements, the final recognition decision, birth certificate, health insurance, electronic SV-20 form, two recent 4.5 × 3.5 cm photos, and payment proofs for registration ($53), tuition ($5,215), and Career Development Center fee ($3).",
+        "The published 2026 doctoral timeline called for the university notice in early May; supervisor/project discussions from May through July; faculty applications September 7–October 16; preliminary rankings October 20; and enrollment October 26. These dates have passed."
+      ],
+      "id": "program-17",
+      "institutionId": "institution-17",
+      "visible": true
+    },
+    {
+      "field": "science",
+      "label": "Science & humanities",
+      "city": "Novi Sad",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Agriculture",
+      "description": "Master's program in Sustainable Agriculture, Food Production and Food Technology in the Danube Region.",
+      "details": [
+        "The University of Novi Sad's 2026/27 English-programme list names the master's academic programme Sustainable Agriculture, Food Production and Food Technology in the Danube Region.",
+        "That 2026/27 programme list provides the programme title and degree level but not duration, ECTS, curriculum, entry criteria, tuition, required documents, or application dates."
+      ],
+      "id": "program-18",
+      "institutionId": "institution-18",
+      "visible": true
+    },
+    {
+      "field": "science",
+      "label": "Science & humanities",
+      "city": "Novi Sad",
+      "university": "University of Novi Sad",
+      "faculty": "Faculty of Sciences",
+      "description": "English-taught master's and doctoral programs in data science, artificial intelligence, mathematics, biology, and related fields.",
+      "details": [
+        "The faculty's English-programme listings include master's programmes: Management in Tourism (one year, 60 ECTS; modules in Management of Cultural Tourism and Cultural Heritage, and Event Management in Tourism); Applied Mathematics: Data Science (two years, 120 ECTS); Artificial Intelligence (two years, 120 ECTS); Reproductive Biology (one and a half years, 90 ECTS); and Cultural Tourism and Cultural Heritage Management (one year, 60 ECTS).",
+        "English-language doctoral programmes listed include Biological Sciences (three years, 180 ECTS); Ecological Sciences (three years, 180 ECTS); Molecular Biology (three years, 180 ECTS); Geography (three years, 180 ECTS); Tourism (three years, 180 ECTS); and the Doctoral School of Mathematics (three years, 180 ECTS).",
+        "The public English program listing is organized by degree level and title. The pages reviewed do not supply a single shared fee, admissions checklist, or intake calendar; requirements may differ by program."
+      ],
+      "id": "program-19",
+      "institutionId": "institution-19",
+      "visible": true
+    },
+    {
+      "field": "science",
+      "label": "Science & humanities",
+      "city": "Belgrade",
+      "university": "University of Belgrade",
+      "faculty": "Faculty of Philosophy",
+      "description": "English-language research tracks and international mobility in Sociology, History, and Archaeology.",
+      "details": [
+        "The supplied faculty information describes English-language research tracks and international mobility opportunities in Sociology, History, and Archaeology rather than one named English-taught degree.",
+        "The source information does not specify a complete program list, degree awards, durations, ECTS, curriculum, tuition, entry documents, or intake dates."
+      ],
+      "id": "program-20",
+      "institutionId": "institution-20",
+      "visible": true
+    },
+    {
+      "field": "business",
+      "label": "Business",
+      "city": "Kragujevac",
+      "university": "University of Kragujevac",
+      "faculty": "Faculty of Economics",
+      "description": "English-taught undergraduate Economics and Business Management and master's programs in public financial management.",
+      "details": [
+        "Economics and Business Management is an English-language undergraduate academic programme lasting four years and carrying 240 ECTS.",
+        "Public Financial Management is an English-language master's academic programme lasting one year and carrying 60 ECTS.",
+        "Financial Management in Public Administration is listed as a new English-language master's programme for 2026/27 at the Faculty of Economics. The catalogue announcement does not provide duration, ECTS, curriculum, tuition, or admission requirements."
+      ],
+      "id": "program-21",
+      "institutionId": "institution-21",
+      "visible": true
+    },
+    {
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Kragujevac and Čačak",
+      "university": "University of Kragujevac",
+      "faculty": "Engineering, Technical Sciences, and Rectorate programs",
+      "description": "English-language programs in computing, electrical engineering, information technology, artificial intelligence, bioengineering, and industrial engineering.",
+      "details": [
+        "Undergraduate academic programmes: Electrical Engineering and Computer Science (Faculty of Engineering, Kragujevac), four years/240 ECTS; and Information Technology (Faculty of Technical Sciences, Čačak), four years/240 ECTS.",
+        "Master's academic programmes: Computer Games Development (Rectorate), 1.5 years/90 ECTS; Artificial Intelligence (Rectorate), two years/120 ECTS; Bioengineering (Faculty of Engineering), one year/60 ECTS; and Information Technology (Faculty of Technical Sciences, Čačak), one year/60 ECTS.",
+        "Doctoral programmes: Industrial Engineering and Engineering Management (Faculty of Engineering), three years/180 ECTS; Information Technologies (Faculty of Technical Sciences, Čačak), three years/180 ECTS; and joint Bioengineering delivered by the Faculties of Engineering and Medical Sciences, three years/180 ECTS.",
+        "The 2026/27 national catalogue announcement also lists a master's Master of Information Technologies at the University of Kragujevac and master's Information Technologies at its Faculty of Technical Sciences."
+      ],
+      "id": "program-22",
+      "institutionId": "institution-22",
+      "visible": true
+    },
+    {
+      "field": "science",
+      "label": "Science & humanities",
+      "city": "Kragujevac and Jagodina",
+      "university": "University of Kragujevac",
+      "faculty": "Rectorate and Faculty of Education",
+      "description": "English-language undergraduate Sport, Health and Bioengineering and a master's teacher-education program.",
+      "details": [
+        "Sport, Health and Bioengineering is listed as an English-language undergraduate academic programme lasting three years and carrying 180 ECTS.",
+        "The International Teacher Education Programme at the Faculty of Education in Jagodina is listed as an English-language master's academic programme lasting one year and carrying 60 ECTS."
+      ],
+      "id": "program-23",
+      "institutionId": "institution-23",
+      "visible": true
+    },
+    {
+      "id": "program-georgia-eu-medicine",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Tbilisi",
+      "university": "European University",
+      "faculty": "General Medicine",
+      "description": "Six-year General Medicine package estimate from the supplied Georgia recruitment material.",
+      "institutionId": "institution-georgia-eu-medicine",
+      "visible": true,
+      "details": [
+        "Duration: six years.",
+        "Tuition per year: $5,500.",
+        "One-time and service items listed in the supplied table: Ministry approval $400; airport pickup $100; after-arrival residence extension for one year and translation of documents $500; other expenses and one-time charges $300.",
+        "The source table marks the final total as $6,800, but the arithmetic is unclear and the table must be verified against a current written quotation.",
+        "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, residence, translation, insurance, and payment terms directly."
+      ]
+    },
+    {
+      "id": "program-georgia-eu-dentistry",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Tbilisi",
+      "university": "European University",
+      "faculty": "Dentistry BDS",
+      "description": "Five-year Dentistry BDS package estimate from the supplied Georgia recruitment material.",
+      "institutionId": "institution-georgia-eu-dentistry",
+      "visible": true,
+      "details": [
+        "Duration: five years.",
+        "Tuition per year: $5,500.",
+        "One-time and service items listed in the supplied table: Ministry approval $400; airport pickup and SIM card $100; after-arrival residence extension for one year $500; translation of documents $500; other expenses and one-time charges $500.",
+        "The source table lists a final package total of $7,000.",
+        "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, admissions, visa, residence, insurance, and payment terms directly."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-medicine",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "General Medicine",
+      "description": "Six-year General Medicine package estimate from the supplied Georgia recruitment material.",
+      "institutionId": "institution-georgia-ug-medicine",
+      "visible": true,
+      "details": [
+        "Duration: six years.",
+        "Tuition per year: $6,000.",
+        "One-time and service items listed in the supplied table: Ministry approval $400; airport pickup $100; after-arrival residence extension for one year $500; translation of documents $500; other expenses and one-time charges $300.",
+        "The source table lists a final total of $7,300.",
+        "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, admissions, visa, residence, insurance, and payment terms directly."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-dentistry",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "Dentistry BDS",
+      "description": "Five-year Dentistry BDS package estimate from the supplied Georgia recruitment material.",
+      "institutionId": "institution-georgia-ug-dentistry",
+      "visible": true,
+      "details": [
+        "Duration: five years.",
+        "Tuition per year: $5,500.",
+        "One-time and service items listed in the supplied table: Ministry approval $400; airport pickup and SIM card $100; after-arrival residence extension for one year $500; translation of documents $500; other expenses and one-time charges $500.",
+        "The source table lists a final total of $7,000 and says the base package is to be paid by the student or company.",
+        "This is a recruitment-package estimate, not an official university quotation. Confirm tuition, admissions, visa, residence, insurance, and payment terms directly."
+      ]
+    },
+    {
+      "id": "program-georgia-bsru-medicine",
+      "field": "health",
+      "label": "Medicine & health",
+      "city": "Batumi",
+      "university": "Batumi Shota Rustaveli State University",
+      "faculty": "Medical Doctor (MD)",
+      "description": "Six-year English-taught Medical Doctor (MD) degree on Georgia’s Black Sea coast.",
+      "institutionId": "institution-georgia-bsru-medicine",
+      "visible": true,
+      "details": [
+        "Duration: six years / 360 ECTS.",
+        "Indicative annual tuition: $4,500 per academic year.",
+        "Requires secondary-school completion with biology and chemistry background, English interview, and Georgian EQE Ministry qualification approval.",
+        "Confirm current-cycle intake seats, tuition payment schedule, D3 study visa steps, and home-country medical licensing recognition directly."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-business",
+      "field": "business",
+      "label": "Business",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "Business Administration (BBA / MBA)",
+      "description": "Four-year English-taught Bachelor of Business Administration and two-year MBA pathways in Tbilisi.",
+      "institutionId": "institution-georgia-ug-business",
+      "visible": true,
+      "details": [
+        "Duration: four years (240 ECTS) for BBA; two years (120 ECTS) for MBA.",
+        "Indicative annual tuition: $4,000 for BBA; $4,500 for MBA per academic year.",
+        "Requires secondary-school diploma or bachelor’s degree, English proficiency evidence, and EQE Ministry recognition before enrollment.",
+        "Confirm current intake dates, tuition installment rules, and D3 visa timelines directly with the university."
+      ]
+    },
+    {
+      "id": "program-georgia-ug-it",
+      "field": "engineering",
+      "label": "Engineering & IT",
+      "city": "Tbilisi",
+      "university": "University of Georgia",
+      "faculty": "Informatics & Computer Science",
+      "description": "Four-year English-taught Informatics bachelor's program focusing on software engineering and computing systems.",
+      "institutionId": "institution-georgia-ug-it",
+      "visible": true,
+      "details": [
+        "Duration: four years / 240 ECTS.",
+        "Indicative annual tuition: $4,000 per academic year.",
+        "Covers programming, data structures, networks, databases, and applied software engineering.",
+        "Requires high-school transcripts, mathematics background, English proof, and Georgian Ministry qualification approval."
+      ]
+    },
+    {
+      "id": "program-georgia-eu-business",
+      "field": "business",
+      "label": "Business",
+      "city": "Tbilisi",
+      "university": "European University",
+      "faculty": "Business & Digital Management",
+      "description": "English-taught Business Administration and digital operations studies in Tbilisi.",
+      "institutionId": "institution-georgia-eu-business",
+      "visible": true,
+      "details": [
+        "Duration: four years (240 ECTS) undergraduate; two years (120 ECTS) master's.",
+        "Indicative annual tuition: $3,500 per academic year.",
+        "Includes organizational management, economics, marketing analytics, and international business law.",
+        "Confirm active admissions calls, tuition terms, and residence-permit steps directly before applying."
+      ]
+    }
+  ],
+  "cityBudgets": [
+    {
+      "city": "Belgrade",
+      "monthlyBaseline": "$759",
+      "apartmentRent": "$504",
+      "total": "$1,263",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
+    },
+    {
+      "city": "Tbilisi",
+      "monthlyBaseline": "$580",
+      "apartmentRent": "$490",
+      "total": "$1,070",
+      "note": "Indicative Tbilisi single-person everyday estimate plus outside-centre one-bedroom rent; districts such as Vake or Saburtalo vary."
+    },
+    {
+      "city": "Batumi",
+      "monthlyBaseline": "$510",
+      "apartmentRent": "$390",
+      "total": "$900",
+      "note": "Indicative Black Sea coastal city estimate; summer holiday months can affect short-term apartment leases."
+    },
+    {
+      "city": "Novi Sad",
+      "monthlyBaseline": "$739",
+      "apartmentRent": "$398",
+      "total": "$1,137",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
+    },
+    {
+      "city": "Kragujevac",
+      "monthlyBaseline": "$678",
+      "apartmentRent": "$383",
+      "total": "$1,061",
+      "note": "Planning estimate combining national everyday baseline with local outside-centre one-bedroom rent."
+    },
+    {
+      "city": "Subotica",
+      "monthlyBaseline": "$678",
+      "apartmentRent": "$234",
+      "total": "$912",
+      "note": "Planning estimate combining national everyday baseline with local outside-centre one-bedroom rent."
+    },
+    {
+      "city": "Niš",
+      "monthlyBaseline": "$606",
+      "apartmentRent": "$298",
+      "total": "$904",
+      "note": "Single-person everyday estimate excluding rent plus average one-bedroom apartment outside the city centre."
+    },
+    {
+      "city": "Čačak, Jagodina, and Valjevo",
+      "monthlyBaseline": "$678 national baseline",
+      "apartmentRent": "Confirm locally",
+      "total": "Confirm local rent before budgeting",
+      "note": "Local sample sizes are too thin for a city-level rent figure; use the baseline for everyday expenses and verify housing locally."
+    }
+  ],
+  "generalInfo": {
+    "accommodation": "Institution-specific accommodation options and current prices have not been verified for publication.",
+    "lifeCards": [
+      {
+        "number": "01",
+        "title": "Languages & daily routines",
+        "text": "In Serbia, Serbian is used in Cyrillic and Latin scripts; in Georgia, Georgian uses its own Mkhedruli script. English is widely used across international study programmes in both Belgrade and Tbilisi, though learning basic local phrases makes housing, banking, and healthcare smoother."
+      },
+      {
+        "number": "02",
+        "title": "Two dynamic capitals: Belgrade & Tbilisi",
+        "text": "Belgrade sits where the Sava meets the Danube with major public and private faculties spread across historic and modern districts. Tbilisi stretches along the Mtkvari River beneath Narikala Fortress, pairing a walkable historic centre with active medical and international campuses in Saburtalo, Vake, and Didube."
+      },
+      {
+        "number": "03",
+        "title": "Regional university cities",
+        "text": "Beyond the two capitals, Serbia offers established university centres in Novi Sad, Niš, Kragujevac, and Subotica, plus smaller hubs in Čačak, Jagodina, and Valjevo—each offering a distinct pace and lower housing costs than capital centres."
+      },
+      {
+        "number": "04",
+        "title": "Budgeting & housing essentials",
+        "text": "Compare monthly rent, heating, internet, security deposits, and commute times in US-dollar terms before signing any lease. Confirm with your chosen faculty which dormitories, health-insurance rules, and residence-permit filings apply to your nationality."
+      }
+    ],
+    "arrivalCards": [
+      {
+        "stage": "Before applying",
+        "title": "Verify route & recognition",
+        "text": "Confirm the active admissions call, diploma recognition or Ministry approval steps (including EQE / Ministry approval in Georgia or ENIC/NARIC recognition in Serbia), translations, English proof, and tuition."
+      },
+      {
+        "stage": "After an offer",
+        "title": "Complete enrollment",
+        "text": "Follow the university’s instructions for original documents, tuition deposits, registration fees, health insurance, and accommodation proof. Keep copies of every receipt and official letter."
+      },
+      {
+        "stage": "Before travelling",
+        "title": "Secure study visa & entry rules",
+        "text": "Check whether your nationality requires a Serbian D-visa or Georgian D3 study visa before departure. Confirm processing timelines, bank-statement requirements, and travel dates with the relevant embassy or authority."
+      },
+      {
+        "stage": "First days on campus",
+        "title": "Residence permit & settling in",
+        "text": "Complete address registration and temporary residence permit filings (whether in Serbia or Georgia’s one-year residence extension), set up a local SIM and transit pass, and attend faculty orientation."
+      }
+    ],
+    "communityCards": [
+      {
+        "title": "Tbilisi’s international medical & university scene",
+        "paragraphs": [
+          "Tbilisi has become one of the South Caucasus region’s busiest hubs for English-taught medical, dental, and health-science programmes. Universities such as European University and the University of Georgia welcome cohorts from South Asia, the Middle East, Africa, and Europe.",
+          "Student life centres around campus clinics, study cafés, shared apartments in Saburtalo and Vake, and active international student associations that help newcomers navigate Ministry registration, transit cards, and clinical rotations."
+        ]
+      },
+      {
+        "title": "Serbia’s international & multicultural traditions",
+        "paragraphs": [
+          "Belgrade and Novi Sad carry decades of international exchange—from historic scholarship ties across Africa and Asia to contemporary cohorts studying engineering, business, medicine, and IT in English.",
+          "Alongside international student networks, northern cities like Novi Sad and Subotica reflect Vojvodina’s long-standing multicultural heritage across Serbian, Hungarian, Slovak, Romanian, and other local communities."
+        ]
+      }
+    ],
+    "benefitsCards": [
+      {
+        "number": "01",
+        "title": "English-taught pathways across both regions",
+        "text": "Explore accredited English-medium options spanning General Medicine and Dentistry BDS in Tbilisi alongside Medicine, Pharmacy, Engineering, Computing, Business, and Agriculture across Serbia."
+      },
+      {
+        "number": "02",
+        "title": "Bologna & ECTS alignment",
+        "text": "Higher education systems in both Serbia and Georgia follow European Higher Education Area (Bologna) credit structures, making degree cycles transparent—though you should always verify home-country licensing and recognition."
+      },
+      {
+        "number": "03",
+        "title": "Predictable US-dollar planning",
+        "text": "From Georgian medical package estimates ($5,500–$6,000 annual tuition) to Serbian public and private faculties, comparing tuition and monthly living costs in US dollars helps families budget clearly across destinations."
+      },
+      {
+        "number": "04",
+        "title": "Crossroads of the Balkans & South Caucasus",
+        "text": "Students gain international clinical and academic perspectives in two historically rich regions connecting Central Europe, the Mediterranean, and the Caucasus."
+      }
+    ]
+  }
+}

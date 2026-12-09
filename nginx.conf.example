@@ -1,0 +1,36 @@
+server {
+    listen 80;
+    server_name example.com;
+    root /var/www/study-abroad-cigma/dist;
+    index index.html;
+
+    # Block hidden files (.env, .htaccess) and database SQL
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+
+    # PHP API location (assuming /api directory is symlinked or placed inside webroot)
+    location ^~ /api {
+        alias /var/www/study-abroad-cigma/api;
+
+        location ~ ^/api/(bootstrap|Database|Defaults|Auth|Handlers)\.php$ {
+            deny all;
+        }
+        location ~ ^/api/directory\.json$ {
+            deny all;
+        }
+
+        try_files $uri /api/index.php?$query_string;
+
+        location ~ \.php$ {
+            include fastcgi_params;
+            fastcgi_param SCRIPT_FILENAME /var/www/study-abroad-cigma/api/index.php;
+            fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        }
+    }
+
+    # Static assets
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
