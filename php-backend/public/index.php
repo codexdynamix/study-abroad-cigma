@@ -113,7 +113,7 @@ try {
         $pdo->beginTransaction();
         try {
             $insert = $pdo->prepare(
-                'INSERT INTO inquiries (reference_code, lead_name, country_of_origin, destination, program_id, program_title, intake_plan, preferred_channel, contact_handle, visitor_session_id, questions, status, priority) VALUES (:reference_code, :lead_name, :country, :destination, :program_id, :program_title, :intake_plan, :channel, :contact, :visitor_session_id, :questions, \'new\', \'normal\')'
+                'INSERT INTO inquiries (reference_code, lead_name, country_of_origin, destination, program_id, program_title, intake_plan, preferred_channel, contact_handle, visitor_session_id, questions, internal_notes, status, priority) VALUES (:reference_code, :lead_name, :country, :destination, :program_id, :program_title, :intake_plan, :channel, :contact, :visitor_session_id, :questions, \'\', \'new\', \'normal\')'
             );
             $insert->execute([
                 'reference_code' => $referenceCode,
