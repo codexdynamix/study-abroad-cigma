@@ -78,7 +78,7 @@ jobs:
           username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           port: 65002
-          fingerprint: SHA256:2u9nkwOr1Ce2C2EWmX5PsOdnBnzwTPRVI1Q80scyBYo
+          fingerprint: SHA256:q5y9DZs4TuQ0DFk9gxyx8pb1k/w6/rL60JFgXGGFulE
           source: ./deploy
           target: /home/u381444048/domains/grassy-powderblue-mongoose-85.hostingersite.com/public_html/
           strip_components: 1
