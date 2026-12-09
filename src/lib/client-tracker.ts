@@ -4,7 +4,7 @@ import { trackVisitorEvent } from "@/lib/visitor-logs";
 const SESSION_KEY = "cigma_visitor_sid_v1";
 let memorySessionId = "";
 
-function getSessionId(): string {
+export function getVisitorSessionId(): string {
   if (typeof window === "undefined") return "ssr";
   if (memorySessionId) return memorySessionId;
   try {
@@ -33,7 +33,7 @@ export function logVisitorEvent(
 ) {
   if (typeof window === "undefined") return;
   try {
-    const sessionId = getSessionId();
+    const sessionId = getVisitorSessionId();
     const path = `${window.location.pathname}${window.location.hash || ""}`.slice(0, 180);
     const referrer = (document.referrer || "").slice(0, 240);
     const viewportWidth = Math.round(window.innerWidth || 0);

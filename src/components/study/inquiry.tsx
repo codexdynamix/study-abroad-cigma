@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
-import { logVisitorEvent } from "@/lib/client-tracker";
+import { getVisitorSessionId, logVisitorEvent } from "@/lib/client-tracker";
 import {
   getCountry,
   getDefaultCmsContent,
@@ -88,6 +88,7 @@ export function Inquiry({
           intakePlan,
           preferredChannel,
           contactHandle,
+          visitorSessionId: getVisitorSessionId(),
           questions,
         },
       });

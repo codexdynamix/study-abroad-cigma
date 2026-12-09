@@ -10,6 +10,7 @@ export const inquiryInputSchema = z.object({
   intakePlan: z.string().min(2).max(80),
   preferredChannel: z.enum(["email", "whatsapp", "phone"]),
   contactHandle: z.string().max(160).optional().default(""),
+  visitorSessionId: z.string().trim().max(80).optional().default(""),
   questions: z
     .string()
     .trim()
@@ -41,7 +42,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
     const { getSql } = await import("./db");
     const sql = await getSql();
     const referenceCode = generateReferenceCode();
-    const rows = await sql<{ created_at: string | Date }>`
+    const rows = await sql<{ id: number; created_at: string | Date }>`
       insert into inquiries (
         reference_code,
         lead_name,
@@ -52,6 +53,7 @@ export const submitInquiry = createServerFn({ method: "POST" })
         intake_plan,
         preferred_channel,
         contact_handle,
+        visitor_session_id,
         questions,
         status,
         priority
@@ -65,12 +67,22 @@ export const submitInquiry = createServerFn({ method: "POST" })
         ${data.intakePlan},
         ${data.preferredChannel},
         ${data.contactHandle.trim()},
+        ${data.visitorSessionId.trim()},
         ${data.questions.trim()},
         'new',
         'normal'
       )
-      returning created_at
+      returning id, created_at
     `;
+
+    const insertedId = Number(rows[0]?.id ?? 0);
+    if (insertedId > 0) {
+      const summary = `Public inquiry submitted (${data.destination}${data.programTitle ? ` · ${data.programTitle}` : ""})`;
+      await sql`
+        insert into lead_activities (inquiry_id, actor_name, activity_type, summary)
+        values (${insertedId}, ${data.leadName.trim() || "Applicant"}, 'created', ${summary})
+      `;
+    }
 
     const createdAt = rows[0]?.created_at
       ? new Date(rows[0].created_at).toISOString()

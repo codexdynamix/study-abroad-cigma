@@ -1,7 +1,12 @@
-import { useMemo, useState } from "react";
-import { Download, Search, Trash2 } from "lucide-react";
-import { clearVisitorLogs } from "@/lib/backoffice";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Download, Search, Trash2 } from "lucide-react";
+import {
+  clearVisitorLogs,
+  queryVisitorLogsPage,
+  type AnalyticsSummary,
+} from "@/lib/backoffice";
 import type { VisitorEventType, VisitorLogRecord } from "@/lib/cms-types";
+import { AnalyticsCharts } from "@/components/admin/analytics-charts";
 
 const EVENT_LABELS: Record<VisitorEventType, string> = {
   page_view: "Page visit",
@@ -12,10 +17,13 @@ const EVENT_LABELS: Record<VisitorEventType, string> = {
   outbound_uni_click: "Official site click",
 };
 
+const PAGE_SIZE = 25;
+
 export function VisitorLogsPanel({
   token,
-  logs,
+  logs: initialLogs,
   stats,
+  analytics,
   onReload,
   onNotify,
 }: {
@@ -27,45 +35,84 @@ export function VisitorLogsPanel({
     programInspections: number;
     calculatorRuns: number;
   };
+  analytics: AnalyticsSummary;
   onReload: () => Promise<void>;
-  onNotify: (msg: string) => void;
+  onNotify: (msg: string, tone?: "info" | "error") => void;
 }) {
   const [search, setSearch] = useState("");
   const [eventFilter, setEventFilter] = useState<"all" | VisitorEventType>("all");
-  const [clearing, setClearing] = useState(false);
+  const [countryFilter, setCountryFilter] = useState<"all" | "Serbia" | "Georgia">("all");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [page, setPage] = useState(1);
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLocaleLowerCase();
-    return logs.filter((log) => {
-      if (eventFilter !== "all" && log.eventType !== eventFilter) return false;
-      if (!q) return true;
-      const blob =
-        `${log.sessionId} ${log.eventType} ${log.eventLabel} ${log.countryFilter} ${log.path} ${log.referrer}`.toLocaleLowerCase();
-      return blob.includes(q);
-    });
-  }, [logs, search, eventFilter]);
+  const [rows, setRows] = useState<VisitorLogRecord[]>(initialLogs.slice(0, PAGE_SIZE));
+  const [totalCount, setTotalCount] = useState(stats.totalEvents);
+  const [loadingPage, setLoadingPage] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+
+  const fetchPage = useCallback(
+    async (nextPage: number) => {
+      setLoadingPage(true);
+      try {
+        const res = await queryVisitorLogsPage({
+          headers: { Authorization: `Bearer ${token}` },
+          data: {
+            token,
+            search,
+            eventType: eventFilter,
+            countryFilter,
+            dateFrom,
+            dateTo,
+            page: nextPage,
+            pageSize: PAGE_SIZE,
+          },
+        });
+        setRows(res.logs);
+        setTotalCount(res.totalCount);
+      } catch (err) {
+        onNotify(err instanceof Error ? err.message : "Failed to load visitor logs", "error");
+      } finally {
+        setLoadingPage(false);
+      }
+    },
+    [token, search, eventFilter, countryFilter, dateFrom, dateTo, onNotify],
+  );
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void fetchPage(page);
+    }, 140);
+    return () => window.clearTimeout(timer);
+  }, [fetchPage, page, initialLogs.length]);
 
   const topPrograms = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const log of logs) {
+    for (const log of initialLogs) {
       if (log.eventType === "program_inspect" && log.eventLabel) {
         counts.set(log.eventLabel, (counts.get(log.eventLabel) ?? 0) + 1);
       }
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
-  }, [logs]);
+  }, [initialLogs]);
 
-  async function handleClear() {
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+
+  async function handleClearConfirmed() {
     setClearing(true);
     try {
       await clearVisitorLogs({
         headers: { Authorization: `Bearer ${token}` },
         data: { token },
       });
+      setConfirmClear(false);
       await onReload();
+      setPage(1);
+      await fetchPage(1);
       onNotify("Cleared visitor logs.");
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : "Failed to clear visitor logs");
+      onNotify(err instanceof Error ? err.message : "Failed to clear visitor logs", "error");
     } finally {
       setClearing(false);
     }
@@ -84,7 +131,7 @@ export function VisitorLogsPanel({
       "Referrer",
     ];
     const escape = (val: string | number) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-    const rows = filtered.map((l) =>
+    const csvRows = rows.map((l) =>
       [
         l.id,
         l.createdAt,
@@ -99,7 +146,7 @@ export function VisitorLogsPanel({
         .map(escape)
         .join(","),
     );
-    const csv = [header.map(escape).join(","), ...rows].join("\n");
+    const csv = [header.map(escape).join(","), ...csvRows].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -130,6 +177,8 @@ export function VisitorLogsPanel({
         </div>
       </div>
 
+      <AnalyticsCharts analytics={analytics} mode="visitors" />
+
       {topPrograms.length > 0 ? (
         <div className="adm-card">
           <h3>Most inspected programs</h3>
@@ -150,7 +199,10 @@ export function VisitorLogsPanel({
           <input
             type="search"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
             placeholder="Search session, viewed faculty, path, or country..."
           />
         </label>
@@ -159,7 +211,10 @@ export function VisitorLogsPanel({
             className="adm-select"
             aria-label="Filter by event type"
             value={eventFilter}
-            onChange={(e) => setEventFilter(e.target.value as "all" | VisitorEventType)}
+            onChange={(e) => {
+              setEventFilter(e.target.value as "all" | VisitorEventType);
+              setPage(1);
+            }}
           >
             <option value="all">All event types</option>
             {(Object.keys(EVENT_LABELS) as VisitorEventType[]).map((key) => (
@@ -168,61 +223,149 @@ export function VisitorLogsPanel({
               </option>
             ))}
           </select>
+          <select
+            className="adm-select"
+            aria-label="Filter by country"
+            value={countryFilter}
+            onChange={(e) => {
+              setCountryFilter(e.target.value as "all" | "Serbia" | "Georgia");
+              setPage(1);
+            }}
+          >
+            <option value="all">All countries</option>
+            <option value="Serbia">Serbia</option>
+            <option value="Georgia">Georgia</option>
+          </select>
+          <input
+            type="date"
+            className="adm-select"
+            aria-label="From date"
+            value={dateFrom}
+            onChange={(e) => {
+              setDateFrom(e.target.value);
+              setPage(1);
+            }}
+          />
+          <input
+            type="date"
+            className="adm-select"
+            aria-label="To date"
+            value={dateTo}
+            onChange={(e) => {
+              setDateTo(e.target.value);
+              setPage(1);
+            }}
+          />
           <button type="button" className="btn btn-line adm-btn-sm" onClick={exportCsv}>
             <Download aria-hidden="true" />
-            Export CSV
+            Export page CSV
           </button>
-          <button
-            type="button"
-            className="btn btn-line adm-btn-sm adm-danger-text"
-            disabled={clearing || logs.length === 0}
-            onClick={handleClear}
-          >
-            <Trash2 aria-hidden="true" />
-            Clear logs
-          </button>
+          {confirmClear ? (
+            <div className="adm-confirm-inline">
+              <span>Clear all logs?</span>
+              <button
+                type="button"
+                className="btn btn-line adm-btn-sm"
+                onClick={() => setConfirmClear(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-line adm-btn-sm adm-danger-text"
+                disabled={clearing}
+                onClick={handleClearConfirmed}
+              >
+                Confirm clear
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-line adm-btn-sm adm-danger-text"
+              disabled={clearing || stats.totalEvents === 0}
+              onClick={() => setConfirmClear(true)}
+            >
+              <Trash2 aria-hidden="true" />
+              Clear logs
+            </button>
+          )}
         </div>
       </div>
 
       <div className="adm-table-card">
-        {filtered.length === 0 ? (
+        {rows.length === 0 ? (
           <div className="adm-empty">
-            <p>No visitor events recorded yet. Public page visits and interactions appear here automatically.</p>
+            <p>
+              {loadingPage
+                ? "Loading visitor logs..."
+                : "No visitor events match the selected filters."}
+            </p>
           </div>
         ) : (
-          <div className="table-wrap adm-table-wrap">
-            <table className="adm-table">
-              <thead>
-                <tr>
-                  <th>Time</th>
-                  <th>Session</th>
-                  <th>Event</th>
-                  <th>Program / Detail</th>
-                  <th>Country</th>
-                  <th>Viewport &amp; Path</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.map((log) => (
-                  <tr key={log.id}>
-                    <td className="adm-mono">
-                      {new Date(log.createdAt).toLocaleString()}
-                    </td>
-                    <td className="adm-mono">{log.sessionId.slice(0, 10)}</td>
-                    <td>{EVENT_LABELS[log.eventType] ?? log.eventType}</td>
-                    <td>
-                      <strong>{log.eventLabel || "—"}</strong>
-                      {log.referrer ? <span className="adm-sub">Ref: {log.referrer}</span> : null}
-                    </td>
-                    <td>{log.countryFilter || "All"}</td>
-                    <td className="adm-mono">
-                      {log.viewportWidth ? `${log.viewportWidth}px` : "—"} · {log.path}
-                    </td>
+          <>
+            <div className="table-wrap adm-table-wrap">
+              <table className="adm-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Session</th>
+                    <th>Event</th>
+                    <th>Program / Detail</th>
+                    <th>Country</th>
+                    <th>Viewport &amp; Path</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {rows.map((log) => (
+                    <tr key={log.id}>
+                      <td className="adm-mono">{new Date(log.createdAt).toLocaleString()}</td>
+                      <td className="adm-mono">{log.sessionId.slice(0, 10)}</td>
+                      <td>{EVENT_LABELS[log.eventType] ?? log.eventType}</td>
+                      <td>
+                        <strong>{log.eventLabel || "—"}</strong>
+                        {log.referrer ? <span className="adm-sub">Ref: {log.referrer}</span> : null}
+                      </td>
+                      <td>{log.countryFilter || "All"}</td>
+                      <td className="adm-mono">
+                        {log.viewportWidth ? `${log.viewportWidth}px` : "—"} · {log.path}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="adm-pagination">
+              <span className="adm-sub">
+                Showing {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, totalCount)} of{" "}
+                {totalCount} events
+              </span>
+              <div className="adm-actions">
+                <button
+                  type="button"
+                  className="btn btn-line adm-btn-sm"
+                  disabled={page <= 1 || loadingPage}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  <ChevronLeft aria-hidden="true" />
+                  Previous
+                </button>
+                <span className="adm-mono" style={{ alignSelf: "center", fontSize: "0.85rem" }}>
+                  Page {page} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-line adm-btn-sm"
+                  disabled={page >= totalPages || loadingPage}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                >
+                  Next
+                  <ChevronRight aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -107,6 +107,8 @@ export type CmsSectionKey = keyof SiteContentPayload;
 export type LeadStatus = "new" | "contacted" | "qualified" | "applied" | "archived";
 export type LeadPriority = "low" | "normal" | "high" | "urgent";
 
+export type LeadChecklistState = Record<string, boolean>;
+
 export type LeadRecord = {
   id: number;
   referenceCode: string;
@@ -123,8 +125,48 @@ export type LeadRecord = {
   priority: LeadPriority;
   assignedAdvisor: string;
   internalNotes: string;
+  visitorSessionId: string;
+  nextFollowupAt: string | null;
+  checklist: LeadChecklistState;
   createdAt: string;
   updatedAt: string;
+};
+
+export type LeadActivityType =
+  | "created"
+  | "note"
+  | "status_change"
+  | "outreach"
+  | "checklist"
+  | "followup";
+
+export type LeadActivityRecord = {
+  id: number;
+  inquiryId: number;
+  actorName: string;
+  activityType: LeadActivityType;
+  summary: string;
+  createdAt: string;
+};
+
+export type AdvisorRole = "admin" | "advisor";
+
+export type AdvisorAccountRecord = {
+  id: number;
+  name: string;
+  email: string;
+  role: AdvisorRole;
+  active: boolean;
+  createdAt: string;
+};
+
+export type AuditLogRecord = {
+  id: number;
+  actorName: string;
+  action: string;
+  target: string;
+  detail: string;
+  createdAt: string;
 };
 
 export type VisitorEventType =
