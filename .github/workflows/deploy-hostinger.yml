@@ -51,36 +51,34 @@ jobs:
           cp -a dist/. deploy/
           cp -a api/. deploy/api/
 
-      - name: Check SSH deployment secrets
-        id: ssh
+      - name: Check FTP deployment secrets
+        id: ftp
         if: ${{ github.event_name == 'push' || inputs.deploy }}
         env:
-          SSH_SERVER: ${{ secrets.HOSTINGER_HOST }}
-          SSH_USERNAME: ${{ secrets.HOSTINGER_USERNAME }}
-          SSH_PASSWORD: ${{ secrets.HOSTINGER_PASSWORD }}
+          FTP_SERVER: ${{ secrets.HOSTINGER_HOST }}
+          FTP_USERNAME: ${{ secrets.HOSTINGER_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_PASSWORD }}
           DEPLOY_REQUESTED: ${{ inputs.deploy }}
         run: |
-          if [ -n "$SSH_SERVER" ] && [ -n "$SSH_USERNAME" ] && [ -n "$SSH_PASSWORD" ]; then
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           elif [ "$DEPLOY_REQUESTED" = "true" ]; then
             echo "::error::Set HOSTINGER_HOST, HOSTINGER_USERNAME, and HOSTINGER_PASSWORD in repository Actions secrets."
             exit 1
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::SSH deployment secrets are incomplete; the build passed but deployment was skipped."
+            echo "::warning::FTP deployment secrets are incomplete; the build passed but deployment was skipped."
           fi
 
-      - name: Deploy to Hostinger over SFTP
-        if: ${{ steps.ssh.outputs.ready == 'true' }}
-        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
+      - name: Deploy to Hostinger over FTPS
+        if: ${{ steps.ftp.outputs.ready == 'true' }}
+        uses: SamKirkland/FTP-Deploy-Action@a51268f67f6605236975928ae28b0f7e9971d50a # v4.3.6
         with:
-          host: ${{ secrets.HOSTINGER_HOST }}
+          server: ${{ secrets.HOSTINGER_HOST }}
           username: ${{ secrets.HOSTINGER_USERNAME }}
           password: ${{ secrets.HOSTINGER_PASSWORD }}
-          port: 65002
-          fingerprint: SHA256:q5y9DZs4TuQ0DFk9gxyx8pb1k/w6/rL60JFgXGGFulE
-          source: ./deploy
-          target: /home/u381444048/domains/classy-yellow-mosquito-12.hostingersite.com/public_html/
-          strip_components: 1
-          overwrite: true
-          rm: false
+          protocol: ftps
+          port: 21
+          local-dir: ./deploy/
+          server-dir: public_html/
+          dangerous-clean-slate: false
