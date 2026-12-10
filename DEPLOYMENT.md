@@ -42,19 +42,19 @@ Build the static frontend bundle once (`npm run build` outputs to `dist/`), then
 3. Your `.env` file into `public_html/` (or `public_html/api/.env`).
 
 ## 5. Verify
-- Check API & MySQL connectivity: `GET https://yourdomain.com/api/health` â†’ `{"ok":true,"runtime":"php","database":"mysql"}`
+- Check API & MySQL connectivity: `GET https://yourdomain.com/api/health` should return `{"ok":true,"runtime":"php","database":"mysql"}`.
 - Open `https://yourdomain.com/` for the public Study Abroad portal.
 - Open `https://yourdomain.com/admin` to claim or sign in to the backoffice.
 
 ## 6. Automated deployment to Hostinger
 
-The GitHub Actions workflow at `.github/workflows/deploy-hostinger.yml` builds the frontend and stages `dist/` plus `api/` for upload to `public_html/` over SFTP using SSH on port `65002`. It runs on pushes to `main`.
+The GitHub Actions workflow at `.github/workflows/deploy-hostinger.yml` builds the frontend and stages `dist/` plus `api/`, then uploads them to the FTP account's document root (`public_html/`) over FTPS on port `21`. It runs on pushes to `main`.
 
 Add these repository Actions secrets for uploads:
-- `HOSTINGER_FTP_SERVER`
-- `HOSTINGER_SSH_USERNAME`
-- `HOSTINGER_FTP_PASSWORD`
+- `HOSTINGER_HOST`
+- `HOSTINGER_USERNAME`
+- `HOSTINGER_PASSWORD`
 
-The workflow verifies Hostinger's ECDSA SSH host-key fingerprint before uploading. Pushes build and verify the deployment package even before the SSH secrets are configured; the upload is skipped with a warning until all three secrets are available. For a manual build-only run, leave the `deploy` input off. To upload manually, enable `deploy`; the workflow fails clearly if an SSH secret is missing. The upload does not wipe the entire `public_html/` directory.
+The FTP action uploads relative to the configured Hostinger account root. Pushes build and upload automatically when all three secrets are configured. For a manual build-only run, leave the `deploy` input off; enable `deploy` to upload manually. The workflow fails clearly if an FTP secret is missing. It does not wipe the entire `public_html/` directory.
 
 The workflow does not upload `.env` or configure MySQL. Create/configure the Hostinger database, import `database/schema.sql`, and place the required environment variables on the server before expecting API and backoffice database features to work. Never commit production credentials.
