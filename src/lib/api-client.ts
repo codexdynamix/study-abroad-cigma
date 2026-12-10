@@ -19,7 +19,12 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${options.token}`;
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const requestUrl =
+    API_BASE === "/api"
+      ? `${API_BASE}/index.php?route=${encodeURIComponent(path)}`
+      : `${API_BASE}${path}`;
+
+  const res = await fetch(requestUrl, {
     method: options.method ?? "GET",
     headers,
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
