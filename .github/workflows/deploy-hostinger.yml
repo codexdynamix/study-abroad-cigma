@@ -55,15 +55,15 @@ jobs:
         id: ssh
         if: ${{ github.event_name == 'push' || inputs.deploy }}
         env:
-          SSH_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          SSH_USERNAME: ${{ secrets.HOSTINGER_SSH_USERNAME }}
-          SSH_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          SSH_SERVER: ${{ secrets.HOSTINGER_HOST }}
+          SSH_USERNAME: ${{ secrets.HOSTINGER_USERNAME }}
+          SSH_PASSWORD: ${{ secrets.HOSTINGER_PASSWORD }}
           DEPLOY_REQUESTED: ${{ inputs.deploy }}
         run: |
           if [ -n "$SSH_SERVER" ] && [ -n "$SSH_USERNAME" ] && [ -n "$SSH_PASSWORD" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           elif [ "$DEPLOY_REQUESTED" = "true" ]; then
-            echo "::error::Set HOSTINGER_FTP_SERVER, HOSTINGER_SSH_USERNAME, and HOSTINGER_FTP_PASSWORD in repository Actions secrets."
+            echo "::error::Set HOSTINGER_HOST, HOSTINGER_USERNAME, and HOSTINGER_PASSWORD in repository Actions secrets."
             exit 1
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
@@ -74,13 +74,13 @@ jobs:
         if: ${{ steps.ssh.outputs.ready == 'true' }}
         uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
-          host: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_SSH_USERNAME }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USERNAME }}
+          password: ${{ secrets.HOSTINGER_PASSWORD }}
           port: 65002
           fingerprint: SHA256:q5y9DZs4TuQ0DFk9gxyx8pb1k/w6/rL60JFgXGGFulE
           source: ./deploy
-          target: /home/u381444048/domains/grassy-powderblue-mongoose-85.hostingersite.com/public_html/
+          target: /home/u381444048/domains/classy-yellow-mosquito-12.hostingersite.com/public_html/
           strip_components: 1
           overwrite: true
           rm: false
